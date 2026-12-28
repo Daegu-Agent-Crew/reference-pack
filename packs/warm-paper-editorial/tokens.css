@@ -1,0 +1,236 @@
+/*!
+ * reference-pack · warm-paper-editorial · tokens.css (v1.0.0)
+ * Daegu-Agent-Crew/reference-pack — packs/warm-paper-editorial
+ * 규격: SPEC.md (schema_version 1.0) · 스키마: schemas/reference-pack.schema.json
+ *
+ * 무드: 웜 페이퍼 시트 — 미색 바닥(#F6F3EC) · 카드(#FFFEFB) · fill(#EFEAE0)
+ *       글자(#201D18 / quiet #635D53) · 포인트 올리브(#4F5527) · 딥 그린(#0E4335) · 테라코타(#8A4423)
+ *       Pretendard 본문 + Hahmlet 제목·핵심 숫자 · 라운드 20/14/999 · 무테두리 · 무그림자
+ * 바닥선(floor): 본문 15px+ · 캡션·라벨 12.5px+ · WCAG AA 4.5:1 · 겹침 0 · 터치 44px+
+ *
+ * ── 글꼴 안내 (바이너리는 저장소에 넣지 않는다. 출처·버전·SHA-256은 pack.json font_sources) ──
+ * 1) Pretendard v1.3.9 (SIL OFL 1.1) — 아래 @font-face 5굵기(400/500/600/700/800)를
+ *    jsDelivr 공식 GitHub CDN에서 그대로 로드한다.
+ * 2) Hahmlet (SIL OFL 1.1, variable 400–900) — HTML <head>에 Google Fonts 링크 한 줄을 추가한다:
+ *      <link rel="preconnect" href="https://fonts.googleapis.com">
+ *      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ *      <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400..900&display=swap" rel="stylesheet">
+ * 3) 합성 볼드 금지: 화면 전역에 `* { font-synthesis: none; }` 를 둔다. 굵기는 정식 파일로만 낸다.
+ */
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* 표면 */
+  --ref-ground: #F6F3EC;
+  --ref-card: #FFFEFB;
+  --ref-fill: #EFEAE0;
+
+  /* 글자 */
+  --ref-text: #201D18;
+  --ref-quiet: #635D53;
+
+  /* 포인트 · 잔선(구분선 전용, 카드 테두리로 쓰지 않는다) */
+  --ref-key: #4F5527;
+  --ref-on-key: #FFFEFB;
+  --ref-line: #E4DFD4;
+
+  /* 상태 태그 — 올리브(PASS) · 딥 그린(정보) · 테라코타(주의) */
+  --ref-status-pass: #4F5527;
+  --ref-status-pass-bg: #EFEAE0;
+  --ref-status-info: #0E4335;
+  --ref-status-info-bg: #E2EEE6;
+  --ref-status-warn: #8A4423;
+  --ref-status-warn-bg: #F5E4D8;
+
+  /* 라운드 — 카드 20 · 행·입력 14 · 시트 28 · 알약 999 */
+  --ref-radius-sm: 14px;
+  --ref-radius-md: 20px;
+  --ref-radius-lg: 28px;
+  --ref-radius-full: 999px;
+
+  /* 간격 */
+  --ref-space-xs: 4px;
+  --ref-space-sm: 8px;
+  --ref-space-md: 14px;
+  --ref-space-lg: 20px;
+  --ref-space-xl: 28px;
+  --ref-page-gutter: 20px;
+
+  /* 그림자 없음 */
+  --ref-shadow-card: none;
+  --ref-shadow-accent: none;
+
+  /* 글꼴 */
+  --ref-font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --ref-font-display: 'Hahmlet', 'Pretendard', Georgia, serif;
+  --ref-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* 타입 스케일 — 단계마다 size / weight / line-height / letter-spacing */
+  --ref-display-size: 42px;
+  --ref-display-weight: 700;
+  --ref-display-line-height: 1.42;
+  --ref-display-letter-spacing: -0.01em;
+  --ref-headline-size: 24px;
+  --ref-headline-weight: 700;
+  --ref-headline-line-height: 1.4;
+  --ref-headline-letter-spacing: -0.02em;
+  --ref-title-size: 20px;
+  --ref-title-weight: 700;
+  --ref-title-line-height: 1.4;
+  --ref-title-letter-spacing: -0.015em;
+  --ref-deck-size: 16px;
+  --ref-deck-weight: 500;
+  --ref-deck-line-height: 1.6;
+  --ref-deck-letter-spacing: -0.01em;
+  --ref-body-size: 15px;
+  --ref-body-weight: 400;
+  --ref-body-line-height: 1.7;
+  --ref-body-letter-spacing: -0.005em;
+  --ref-caption-size: 12.5px;
+  --ref-caption-weight: 400;
+  --ref-caption-line-height: 1.5;
+  --ref-caption-letter-spacing: 0em;
+  --ref-label-size: 12.5px;
+  --ref-label-weight: 600;
+  --ref-label-line-height: 1.4;
+  --ref-label-letter-spacing: -0.01em;
+}
+
+/* ── 유틸리티 (선택 — 그대로 옮겨 쓰거나 클래스만 가져다 붙인다) ───────────── */
+
+.ref-surface {
+  background: var(--ref-ground);
+  color: var(--ref-text);
+  font-family: var(--ref-font-body);
+  font-synthesis: none;
+}
+
+.ref-card {
+  background: var(--ref-card);
+  border-radius: var(--ref-radius-md);
+  box-shadow: none;
+}
+
+.ref-fill {
+  background: var(--ref-fill);
+  border-radius: var(--ref-radius-sm);
+}
+
+.ref-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35em 0.7em;
+  border: 0;
+  border-radius: var(--ref-radius-full);
+  font-family: var(--ref-font-body);
+  font-size: var(--ref-label-size);
+  font-weight: var(--ref-label-weight);
+  line-height: var(--ref-label-line-height);
+  letter-spacing: var(--ref-label-letter-spacing);
+}
+
+.ref-display {
+  font-family: var(--ref-font-display);
+  font-size: var(--ref-display-size);
+  font-weight: var(--ref-display-weight);
+  line-height: var(--ref-display-line-height);
+  letter-spacing: var(--ref-display-letter-spacing);
+}
+.ref-headline {
+  font-family: var(--ref-font-display);
+  font-size: var(--ref-headline-size);
+  font-weight: var(--ref-headline-weight);
+  line-height: var(--ref-headline-line-height);
+  letter-spacing: var(--ref-headline-letter-spacing);
+}
+.ref-title {
+  font-family: var(--ref-font-display);
+  font-size: var(--ref-title-size);
+  font-weight: var(--ref-title-weight);
+  line-height: var(--ref-title-line-height);
+  letter-spacing: var(--ref-title-letter-spacing);
+}
+.ref-deck {
+  font-family: var(--ref-font-body);
+  font-size: var(--ref-deck-size);
+  font-weight: var(--ref-deck-weight);
+  line-height: var(--ref-deck-line-height);
+  letter-spacing: var(--ref-deck-letter-spacing);
+}
+.ref-body {
+  font-family: var(--ref-font-body);
+  font-size: var(--ref-body-size);
+  font-weight: var(--ref-body-weight);
+  line-height: var(--ref-body-line-height);
+  letter-spacing: var(--ref-body-letter-spacing);
+}
+.ref-caption {
+  font-family: var(--ref-font-body);
+  font-size: var(--ref-caption-size);
+  font-weight: var(--ref-caption-weight);
+  line-height: var(--ref-caption-line-height);
+  letter-spacing: var(--ref-caption-letter-spacing);
+  color: var(--ref-quiet);
+}
+.ref-label {
+  font-family: var(--ref-font-body);
+  font-size: var(--ref-label-size);
+  font-weight: var(--ref-label-weight);
+  line-height: var(--ref-label-line-height);
+  letter-spacing: var(--ref-label-letter-spacing);
+}
+
+.ref-key {
+  background: var(--ref-key);
+  color: var(--ref-on-key);
+  border: 0;
+  border-radius: var(--ref-radius-full);
+}
+
+.ref-status {
+  border: 0;
+  border-radius: var(--ref-radius-full);
+}
+.ref-status--pass { color: var(--ref-status-pass); background: var(--ref-status-pass-bg); }
+.ref-status--info { color: var(--ref-status-info); background: var(--ref-status-info-bg); }
+.ref-status--warn { color: var(--ref-status-warn); background: var(--ref-status-warn-bg); }
+
+.ref-focus:focus-visible {
+  outline: 2px solid var(--ref-key);
+  outline-offset: 2px;
+}

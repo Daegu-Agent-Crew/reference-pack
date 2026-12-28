@@ -1,0 +1,589 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:daeguru:reference-pack:schema:1.0",
+  "title": "대구루 레퍼런스 팩 (reference-pack) v1.0",
+  "description": "대구루 제작물 전체에 공용으로 쓰는 레퍼런스 팩 1개를 기술하는 한국어 우선 JSON Schema. '탄탄한 뼈대(floor) + 갈아 끼우는 팩(tokens·media_rules·good_examples·anti_patterns·prompt_slots) + 진화 루프(version·evolution·best/)' 3층 구조를 담는다. 팩 파일은 pack.json 하나이며, preview.png·tokens.css 무결성은 checksums(SHA-256)로 묶는다.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "kind",
+    "sha256",
+    "name",
+    "summary",
+    "status",
+    "floor",
+    "tokens",
+    "checksums",
+    "media_rules",
+    "good_examples",
+    "anti_patterns",
+    "prompt_slots"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "description": "규격 버전. 이 스키마에서는 \"1.0\" 고정."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$",
+      "description": "팩 고유 슬러그(소문자·숫자·하이픈 3~40자). 폴더 packs/<id>/ 와 일치해야 한다. 예: warm-paper-editorial"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "description": "팩 버전(시맨틱). 1.0.0 → 1.0.1(기준작 승격·토큰 미세 조정) → 2.0.0(구조·방향 변경). 채택된 버전은 덮어쓰지 않는다."
+    },
+    "kind": {
+      "enum": ["mood", "media", "hybrid"],
+      "description": "mood = 색·타이포·질감 중심, media = 매체별 조판 규칙 중심, hybrid = 둘 다."
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "팩 무결성 해시. 이 필드를 뺀 pack.json을 키 정렬·공백 없는 canonical JSON(UTF-8)으로 직렬화한 바이트의 SHA-256. 계산법은 SPEC.md 3절."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 60,
+      "description": "사람이 부르는 팩 이름. 예: \"웜 페이퍼 에디토리얼\""
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 300,
+      "description": "한두 문장 요약: 무드·쓰임새·기준작."
+    },
+    "status": {
+      "enum": ["draft", "candidate", "adopted", "deprecated"],
+      "description": "draft(초안) → candidate(사용자 선택 후보) → adopted(사용자 확정·채택) → deprecated(폐기). adopted는 사용자의 명시적 선택으로만 올린다."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "based_on": {
+      "type": ["string", "null"],
+      "pattern": "^[a-z0-9-]+@(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "description": "이 버전의 바탕이 된 팩@버전. 최초 1.0.0은 null."
+    },
+    "floor": {
+      "$ref": "#/$defs/floor",
+      "description": "고정 바닥선. 전 팩 공통 최소치이며, 팩은 이보다 엄격하게(값을 올려서)만 조정할 수 있다. 스키마가 하한을 강제한다."
+    },
+    "tokens": {
+      "$ref": "#/$defs/tokens",
+      "description": "무드 토큰: color / typography / spacing / radius / shadow."
+    },
+    "checksums": {
+      "$ref": "#/$defs/checksums",
+      "description": "팩 폴더 안 파일의 SHA-256. preview.png 와 tokens.css 는 필수."
+    },
+    "font_sources": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "$ref": "#/$defs/fontSource"
+      },
+      "description": "글꼴 바이너리는 저장소에 넣지 않고 공식 출처·버전·라이선스·CDN 주소·SHA-256만 적는다."
+    },
+    "media_rules": {
+      "$ref": "#/$defs/mediaRules",
+      "description": "매체별 조판 규칙 5종: web / card / comic / column / game."
+    },
+    "good_examples": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "$ref": "#/$defs/bestExample"
+      },
+      "description": "best/ 폴더에 승격된 기준작 목록. 사람 선택(human) 또는 사람이 승인한 상위 점수(score)로만 승격된다."
+    },
+    "anti_patterns": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "$ref": "#/$defs/antiPattern"
+      },
+      "description": "피할 패턴 목록. 실제 실패 사례에서만 추가한다."
+    },
+    "prompt_slots": {
+      "$ref": "#/$defs/promptSlots",
+      "description": "이미지·글 생성 프롬프트에 끼워 넣는 자리표시자 슬롯. 문자열 또는 문자열 배열."
+    },
+    "evolution": {
+      "$ref": "#/$defs/evolution",
+      "description": "진화 루프 기록: 승격 규칙과 버전 변경 이력."
+    }
+  },
+  "$defs": {
+    "color": {
+      "type": "string",
+      "pattern": "^(#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|rgba?\\([0-9.,\\s]+\\))$",
+      "description": "#RRGGBB · #RRGGBBAA · rgb() · rgba()."
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "px": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 200
+    },
+    "floor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min_font_px",
+        "min_contrast",
+        "max_overlap_count",
+        "broken_links_allowed",
+        "min_touch_target_px"
+      ],
+      "properties": {
+        "min_font_px": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["body", "caption"],
+          "properties": {
+            "body": {
+              "type": "number",
+              "minimum": 15,
+              "description": "본문 최소 글자 크기(px). 고정 하한 15px."
+            },
+            "caption": {
+              "type": "number",
+              "minimum": 12.5,
+              "description": "캡션·각주 최소 글자 크기(px). 고정 하한 12.5px."
+            },
+            "label": {
+              "type": "number",
+              "minimum": 12.5,
+              "description": "라벨·배지 최소 글자 크기(px). 고정 하한 12.5px."
+            }
+          }
+        },
+        "min_contrast": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["normal_text", "large_text", "ui_component"],
+          "properties": {
+            "normal_text": {
+              "type": "number",
+              "minimum": 4.5,
+              "description": "WCAG AA 일반 텍스트 최소 대비(4.5:1)."
+            },
+            "large_text": {
+              "type": "number",
+              "minimum": 3.0,
+              "description": "WCAG AA 큰 텍스트(18.66px bold+ 또는 24px+) 최소 대비(3:1)."
+            },
+            "ui_component": {
+              "type": "number",
+              "minimum": 3.0,
+              "description": "버튼·상태 포인트 등 UI 요소 최소 대비(3:1)."
+            }
+          }
+        },
+        "max_overlap_count": {
+          "const": 0,
+          "description": "겹침 허용 0건."
+        },
+        "broken_links_allowed": {
+          "const": 0,
+          "description": "깨진 링크 허용 0건."
+        },
+        "min_touch_target_px": {
+          "type": "number",
+          "minimum": 44,
+          "description": "핵심 버튼·링크 최소 터치 영역(px). 하한 44px."
+        },
+        "no_horizontal_overflow": {
+          "const": true,
+          "description": "390px 폭 기준 가로 스크롤·텍스트 넘침 0."
+        }
+      }
+    },
+    "typeStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["font", "size_px", "weight", "line_height"],
+      "properties": {
+        "font": {
+          "enum": ["sans", "serif", "mono"],
+          "description": "typography.fonts의 어느 글꼴 슬롯을 쓰는지."
+        },
+        "size_px": {
+          "type": "number",
+          "minimum": 12.5,
+          "maximum": 120
+        },
+        "weight": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 900,
+          "multipleOf": 100
+        },
+        "line_height": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 2.2
+        },
+        "letter_spacing_em": {
+          "type": "number",
+          "minimum": -0.08,
+          "maximum": 0.5
+        }
+      }
+    },
+    "bodyStep": {
+      "allOf": [
+        { "$ref": "#/$defs/typeStep" },
+        { "properties": { "size_px": { "minimum": 15 } } }
+      ]
+    },
+    "captionStep": {
+      "allOf": [
+        { "$ref": "#/$defs/typeStep" },
+        { "properties": { "size_px": { "minimum": 12.5 } } }
+      ]
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["color", "typography", "spacing", "radius", "shadow"],
+      "properties": {
+        "color": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["bg", "surface", "text", "text_muted", "accent", "accent_text", "border"],
+          "properties": {
+            "bg": { "$ref": "#/$defs/color" },
+            "surface": { "$ref": "#/$defs/color" },
+            "text": { "$ref": "#/$defs/color" },
+            "text_muted": { "$ref": "#/$defs/color" },
+            "accent": { "$ref": "#/$defs/color" },
+            "accent_text": { "$ref": "#/$defs/color" },
+            "border": { "$ref": "#/$defs/color" },
+            "extra": {
+              "type": "object",
+              "additionalProperties": { "$ref": "#/$defs/color" },
+              "description": "팩 고유 보조색(예: fill, status-pass, status-info, status-warn)."
+            }
+          }
+        },
+        "typography": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fonts", "scale"],
+          "properties": {
+            "fonts": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["sans", "serif", "mono"],
+              "properties": {
+                "sans": { "type": "string", "minLength": 2, "description": "본문·라벨 산세리프 스택." },
+                "serif": { "type": "string", "minLength": 2, "description": "제목·명조 스택. 없으면 sans와 같은 값." },
+                "mono": { "type": "string", "minLength": 2, "description": "숫자·코드용 스택. 없으면 sans와 같은 값." }
+              }
+            },
+            "scale": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["display", "headline", "body", "caption", "label"],
+              "properties": {
+                "display": { "$ref": "#/$defs/typeStep" },
+                "headline": { "$ref": "#/$defs/typeStep" },
+                "title": { "$ref": "#/$defs/typeStep" },
+                "deck": { "$ref": "#/$defs/typeStep" },
+                "body": { "$ref": "#/$defs/bodyStep" },
+                "caption": { "$ref": "#/$defs/captionStep" },
+                "label": { "$ref": "#/$defs/captionStep" }
+              }
+            }
+          }
+        },
+        "spacing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["xs", "sm", "md", "lg", "xl"],
+          "properties": {
+            "xs": { "$ref": "#/$defs/px" },
+            "sm": { "$ref": "#/$defs/px" },
+            "md": { "$ref": "#/$defs/px" },
+            "lg": { "$ref": "#/$defs/px" },
+            "xl": { "$ref": "#/$defs/px" },
+            "page_gutter": { "$ref": "#/$defs/px" }
+          }
+        },
+        "radius": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sm", "md", "lg"],
+          "properties": {
+            "sm": { "$ref": "#/$defs/px" },
+            "md": { "$ref": "#/$defs/px" },
+            "lg": { "$ref": "#/$defs/px" },
+            "full": { "type": "number", "minimum": 0, "maximum": 9999, "description": "원형(알약) 라운드. 보통 999." }
+          }
+        },
+        "shadow": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["card", "accent"],
+          "properties": {
+            "card": { "type": "string", "minLength": 1, "description": "카드·패널 그림자 CSS 값. 없으면 \"none\"." },
+            "accent": { "type": "string", "minLength": 1, "description": "핵심 CTA 그림자 CSS 값. 없으면 \"none\"." },
+            "hard": { "type": "string", "description": "하드 오프셋 섀도우(예: \"4px 4px 0 #111\")." },
+            "glow": { "type": "string", "description": "글로우 효과 CSS 값." }
+          }
+        }
+      }
+    },
+    "checksums": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/sha256" },
+      "required": ["preview.png", "tokens.css"],
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$",
+        "description": "팩 폴더 안의 파일 이름(하위 경로 없음). preview.png 와 tokens.css 필수."
+      },
+      "description": "팩 폴더 파일의 SHA-256. verify_pack.py가 실제 파일 해시와 대조한다."
+    },
+    "fontSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "version", "license", "source_url", "files"],
+      "properties": {
+        "family": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "license": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "license_url": { "type": "string", "minLength": 4, "maxLength": 300 },
+        "source_url": { "type": "string", "minLength": 4, "maxLength": 300 },
+        "cdn_url": { "type": "string", "minLength": 4, "maxLength": 300 },
+        "note": { "type": "string", "maxLength": 300 },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 24,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["url", "sha256"],
+            "properties": {
+              "weight": { "type": "string", "minLength": 1, "maxLength": 20, "description": "굵기. 정적 파일은 \"400\", 가변은 \"400 900\"." },
+              "style": { "enum": ["normal", "italic"] },
+              "format": { "enum": ["woff2", "woff", "ttf", "otf"] },
+              "url": { "type": "string", "minLength": 4, "maxLength": 300 },
+              "sha256": { "$ref": "#/$defs/sha256" },
+              "bytes": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "mediaRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["applies", "summary", "rules"],
+      "properties": {
+        "applies": {
+          "type": "boolean",
+          "description": "이 팩이 해당 매체에 적용되는지."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "description": "이 매체에서 이 팩을 쓸 때의 한 줄 원칙."
+        },
+        "rules": {
+          "type": "array",
+          "maxItems": 12,
+          "items": { "type": "string", "minLength": 2, "maxLength": 240 },
+          "description": "지켜야 할 규칙. 기계 검사 힌트를 앞에 둔다(예: \"min_font_px.caption>=12.5 — 캡션은 12.5px 이상\")."
+        },
+        "avoid": {
+          "type": "array",
+          "maxItems": 12,
+          "items": { "type": "string", "minLength": 2, "maxLength": 240 },
+          "description": "이 매체에서만 피할 패턴."
+        }
+      }
+    },
+    "mediaRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["web", "card", "comic", "column", "game"],
+      "properties": {
+        "web": { "$ref": "#/$defs/mediaRule", "description": "웹앱·대시보드(첫 화면 핵심 버튼 1개, 모바일 우선)." },
+        "card": { "$ref": "#/$defs/mediaRule", "description": "카드·뉴스레터·공유 카드(390px 캡션 가독성, 핵심 지표 3칸)." },
+        "comic": { "$ref": "#/$defs/mediaRule", "description": "그림책·만화·그림 시트(캡션 최소 크기, 말풍선 보호 영역)." },
+        "column": { "$ref": "#/$defs/mediaRule", "description": "글·칼럼·문서(호흡·요약·근거 구조, 금지 구문)." },
+        "game": { "$ref": "#/$defs/mediaRule", "description": "게임 HUD·타이틀·결과 화면." }
+      }
+    },
+    "bestExample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "score", "promoted_by", "added_at"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^best/[^/]+\\.(png|jpg|jpeg|webp|svg|json|md)$",
+          "description": "팩 폴더 안 best/ 기준작 경로."
+        },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "승격 당시 퀄리티 점수(제작물 루브릭 100점 기준)."
+        },
+        "promoted_by": {
+          "enum": ["human", "score"],
+          "description": "human = 사용자가 직접 선택, score = 루브릭 상위 점수로 사람 승인 뒤 승격."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "added_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "supersedes": {
+          "type": "string",
+          "description": "대체한 이전 기준작 경로(있으면)."
+        }
+      }
+    },
+    "antiPattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "rule", "severity"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,39}$"
+        },
+        "rule": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 240,
+          "description": "피해야 하는 구체적 패턴 한 줄."
+        },
+        "severity": {
+          "enum": ["blocker", "warn"],
+          "description": "blocker = 자동 검수 실패(차단), warn = 점수 감점·경고."
+        },
+        "match_regex": {
+          "type": "string",
+          "description": "글·코드에서 잡을 정규식(선택)."
+        },
+        "example_path": {
+          "type": "string",
+          "description": "실제 실패 사례 파일(예: anti/xxx.png)."
+        },
+        "why": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "이 패턴을 기록하게 된 사례·이슈·회차."
+        }
+      }
+    },
+    "promptSlotValue": {
+      "oneOf": [
+        { "type": "string", "minLength": 1, "maxLength": 2000 },
+        {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": { "type": "string", "minLength": 1, "maxLength": 2000 }
+        }
+      ]
+    },
+    "promptSlots": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/promptSlotValue" },
+      "properties": {
+        "image_style": { "$ref": "#/$defs/promptSlotValue", "description": "그림·사진 생성에 붙이는 화풍·질감·색감." },
+        "layout": { "$ref": "#/$defs/promptSlotValue", "description": "화면·카드 조판 지시." },
+        "headline_tone": { "$ref": "#/$defs/promptSlotValue", "description": "제목·헤드라인 말투." },
+        "caption_tone": { "$ref": "#/$defs/promptSlotValue", "description": "캡션·각주 말투." },
+        "do": { "$ref": "#/$defs/promptSlotValue", "description": "반드시 포함할 것." },
+        "avoid": { "$ref": "#/$defs/promptSlotValue", "description": "프롬프트에서 금지할 것." }
+      },
+      "description": "표준 슬롯 이름(image_style·layout·headline_tone·caption_tone·do·avoid) 외에 팩 고유 슬롯을 자유롭게 추가할 수 있다."
+    },
+    "evolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["promotion", "changelog"],
+      "properties": {
+        "promotion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["requires_human_choice", "min_score"],
+          "properties": {
+            "requires_human_choice": {
+              "const": true,
+              "description": "best/ 승격은 항상 사람 선택(또는 사람이 승인한 점수 기준)을 거친다."
+            },
+            "min_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "score 승격 시 최소 루브릭 점수(예: 85)."
+            },
+            "rule": {
+              "type": "string",
+              "maxLength": 400
+            }
+          }
+        },
+        "changelog": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["version", "date", "note"],
+            "properties": {
+              "version": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "by": {
+                "type": "string",
+                "maxLength": 60
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

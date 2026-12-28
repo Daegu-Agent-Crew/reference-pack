@@ -1,0 +1,309 @@
+{
+  "schema_version": "1.0",
+  "id": "warm-paper-editorial",
+  "version": "1.0.0",
+  "kind": "mood",
+  "sha256": "18f72a37935fa9aeb11ec6e498b0de843370abdc06b58aadccd1111e55422394",
+  "name": "웜 페이퍼 에디토리얼",
+  "summary": "미색 종이 바닥(#F6F3EC)에 카드(#FFFEFB)와 fill(#EFEAE0)을 얹고, Hahmlet 명조 제목·핵심 숫자와 Pretendard 본문, 무테두리·무그림자·20/14/999 라운드로 정리한 에디토리얼 무드. 뉴스 아카이브·칼럼·주간 시트에 쓴다.",
+  "status": "adopted",
+  "created_at": "2026-12-28T09:00:00+09:00",
+  "updated_at": "2026-12-28T09:40:00+09:00",
+  "based_on": null,
+  "floor": {
+    "min_font_px": {
+      "body": 15,
+      "caption": 12.5,
+      "label": 12.5
+    },
+    "min_contrast": {
+      "normal_text": 4.5,
+      "large_text": 3.0,
+      "ui_component": 3.0
+    },
+    "max_overlap_count": 0,
+    "broken_links_allowed": 0,
+    "min_touch_target_px": 44,
+    "no_horizontal_overflow": true
+  },
+  "tokens": {
+    "color": {
+      "bg": "#F6F3EC",
+      "surface": "#FFFEFB",
+      "text": "#201D18",
+      "text_muted": "#635D53",
+      "accent": "#4F5527",
+      "accent_text": "#FFFEFB",
+      "border": "#E4DFD4",
+      "extra": {
+        "fill": "#EFEAE0",
+        "status-pass": "#4F5527",
+        "status-pass-bg": "#EFEAE0",
+        "status-info": "#0E4335",
+        "status-info-bg": "#E2EEE6",
+        "status-warn": "#8A4423",
+        "status-warn-bg": "#F5E4D8"
+      }
+    },
+    "typography": {
+      "fonts": {
+        "sans": "'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif",
+        "serif": "'Hahmlet', 'Pretendard', Georgia, serif",
+        "mono": "ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace"
+      },
+      "scale": {
+        "display": {
+          "font": "serif",
+          "size_px": 42,
+          "weight": 700,
+          "line_height": 1.42,
+          "letter_spacing_em": -0.01
+        },
+        "headline": {
+          "font": "serif",
+          "size_px": 24,
+          "weight": 700,
+          "line_height": 1.4,
+          "letter_spacing_em": -0.02
+        },
+        "title": {
+          "font": "serif",
+          "size_px": 20,
+          "weight": 700,
+          "line_height": 1.4,
+          "letter_spacing_em": -0.015
+        },
+        "deck": {
+          "font": "sans",
+          "size_px": 16,
+          "weight": 500,
+          "line_height": 1.6,
+          "letter_spacing_em": -0.01
+        },
+        "body": {
+          "font": "sans",
+          "size_px": 15,
+          "weight": 400,
+          "line_height": 1.7,
+          "letter_spacing_em": -0.005
+        },
+        "caption": {
+          "font": "sans",
+          "size_px": 12.5,
+          "weight": 400,
+          "line_height": 1.5,
+          "letter_spacing_em": 0
+        },
+        "label": {
+          "font": "sans",
+          "size_px": 12.5,
+          "weight": 600,
+          "line_height": 1.4,
+          "letter_spacing_em": -0.01
+        }
+      }
+    },
+    "spacing": {
+      "xs": 4,
+      "sm": 8,
+      "md": 14,
+      "lg": 20,
+      "xl": 28,
+      "page_gutter": 20
+    },
+    "radius": {
+      "sm": 14,
+      "md": 20,
+      "lg": 28,
+      "full": 999
+    },
+    "shadow": {
+      "card": "none",
+      "accent": "none"
+    }
+  },
+  "checksums": {
+    "preview.png": "9d861f5761e40a7b07950cd8f33c08014b593ec300b164a288028a21457bf891",
+    "tokens.css": "c9e673df6d87d302fc167baf5d72ffbd0e74d2e98bc569e1ed5c8ed694fe8d0a"
+  },
+  "font_sources": [
+    {
+      "family": "Pretendard",
+      "version": "1.3.9",
+      "license": "SIL OFL 1.1",
+      "license_url": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+      "source_url": "https://github.com/orioncactus/pretendard",
+      "cdn_url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/",
+      "note": "정적 woff2 5굵기(400/500/600/700/800)를 @font-face로 직접 로드한다. 바이너리는 이 저장소에 넣지 않는다.",
+      "files": [
+        {
+          "weight": "400",
+          "style": "normal",
+          "format": "woff2",
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Regular.woff2",
+          "sha256": "fad853f7f47c6c8b103171e7193fa095708cdcd70850a71d93aa5379e8a61d63",
+          "bytes": 765892
+        },
+        {
+          "weight": "500",
+          "style": "normal",
+          "format": "woff2",
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Medium.woff2",
+          "sha256": "d03481330eeba0659ab5b87f25ceb504a35de377dd90a0d0aba2982eb2d05e2c",
+          "bytes": 778432
+        },
+        {
+          "weight": "600",
+          "style": "normal",
+          "format": "woff2",
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-SemiBold.woff2",
+          "sha256": "c863f76a7de5c1ddc1ed8b2fa794964530774592c4f31407a84e2a2ae93f17f0",
+          "bytes": 785856
+        },
+        {
+          "weight": "700",
+          "style": "normal",
+          "format": "woff2",
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Bold.woff2",
+          "sha256": "4609c3356e536fafe38f4add0daeceb3d8595d3057bce13c428c33ddbd43d362",
+          "bytes": 791156
+        },
+        {
+          "weight": "800",
+          "style": "normal",
+          "format": "woff2",
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-ExtraBold.woff2",
+          "sha256": "dd7c1e156f508eb962acc7a33a7a1896d1e0b71e11156fad96e731689ceb6dc3",
+          "bytes": 793540
+        }
+      ]
+    },
+    {
+      "family": "Hahmlet",
+      "version": "Google Fonts v21 (variable 400–900)",
+      "license": "SIL OFL 1.1",
+      "license_url": "https://github.com/google/fonts/blob/main/ofl/hahmlet/OFL.txt",
+      "source_url": "https://github.com/google/fonts/tree/main/ofl/hahmlet",
+      "cdn_url": "https://fonts.googleapis.com/css2?family=Hahmlet:wght@400..900&display=swap",
+      "note": "HTML <head>에 Google Fonts CSS2 링크로 로드한다. 아래 파일 URL은 같은 가변 TTF의 jsDelivr GitHub CDN 사본(오프라인·번들용).",
+      "files": [
+        {
+          "weight": "400 900",
+          "style": "normal",
+          "format": "ttf",
+          "url": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/hahmlet/Hahmlet%5Bwght%5D.ttf",
+          "sha256": "892bffe530255770a7435226154a02f519055ff6bedf64254f37f21d15a59279",
+          "bytes": 3559144
+        }
+      ]
+    }
+  ],
+  "media_rules": {
+    "web": {
+      "applies": true,
+      "summary": "미색 바탕 위 흰 카드·fill 타일로 계층을 나누는 조용한 에디토리얼 웹앱. 핵심 버튼은 올리브 알약 하나만.",
+      "rules": [
+        "min_font_px.body>=15 — 본문 15px, 캡션·라벨 12.5px",
+        "배경 #F6F3EC · 카드 #FFFEFB · fill #EFEAE0 세 표면으로만 구분하고 테두리·그림자를 쓰지 않는다",
+        "라운드: 카드 20px · 행·입력 14px · 배지·버튼 999px",
+        "제목·핵심 숫자는 Hahmlet(700), 본문·라벨은 Pretendard(400~700)",
+        "핵심 버튼은 올리브(#4F5527) 배경 + #FFFEFB 글자 알약 1개"
+      ],
+      "avoid": [
+        "그라데이션 버튼·배경",
+        "카드 테두리·박스 섀도우",
+        "상태 색을 글자 외 장식으로 남용"
+      ]
+    },
+    "card": {
+      "applies": true,
+      "summary": "주간 시트·뉴스 카드·공유 카드: Hahmlet 제목과 큰 숫자, Pretendard 요약, 상태 태그 3색.",
+      "rules": [
+        "min_font_px.caption>=12.5 — 캡션·태그 12.5px 이상",
+        "지표 숫자는 Hahmlet 700 큰 크기(예 40~42px)에 tabular-nums",
+        "상태 태그는 pass(올리브)/info(딥 그린)/warn(테라코타) 배경·글자 쌍만 사용"
+      ],
+      "avoid": [
+        "채도 높은 원색 배지",
+        "흰 카드 위 흰 카드의 무한 중첩"
+      ]
+    },
+    "comic": {
+      "applies": false,
+      "summary": "그림책·만화 컷에는 쓰지 않는다(그림책 전용 팩으로 대체).",
+      "rules": []
+    },
+    "column": {
+      "applies": true,
+      "summary": "칼럼·회의록·문서: 명조 제목 + 넉넉한 행간의 산세리프 본문, 강조는 올리브 한 곳.",
+      "rules": [
+        "본문 줄간격 1.7 이상, 줄 길이 60자 안팎",
+        "강조는 올리브(#4F5527) 굵기 또는 형광 없이 한 곳만",
+        "quiet(#635D53)는 캡션·출처·주석에만"
+      ],
+      "avoid": [
+        "글자에 그림자·외곽선",
+        "3색 이상 강조"
+      ]
+    },
+    "game": {
+      "applies": false,
+      "summary": "게임 HUD·타이틀에는 쓰지 않는다(게임 전용 팩으로 대체).",
+      "rules": []
+    }
+  },
+  "good_examples": [],
+  "anti_patterns": [
+    {
+      "id": "no-border-or-shadow",
+      "rule": "카드·입력·행에 테두리나 그림자를 넣지 않는다. 표면색(ground/card/fill) 차이로만 구분한다.",
+      "severity": "blocker",
+      "why": "이 무드의 절제는 무테두리·무그림자에서 나온다. 테두리·그림자가 붙으면 종이 시트 느낌이 깨진다."
+    },
+    {
+      "id": "no-gradient",
+      "rule": "버튼·배지·배경에 그라데이션을 쓰지 않는다.",
+      "severity": "blocker",
+      "why": "색은 평면 단색으로만 쓴다. 그라데이션은 테라코타·올리브 포인트의 대비를 흐린다."
+    },
+    {
+      "id": "no-synthetic-bold",
+      "rule": "font-synthesis로 굵기를 지어내지 않는다. 정식 Pretendard 5굵기와 Hahmlet 가변 굵기만 쓴다.",
+      "severity": "blocker",
+      "why": "합성 볼드는 한글 획 끝이 뭉개져 인쇄물 같은 조판이 되지 않는다."
+    }
+  ],
+  "prompt_slots": {
+    "image_style": "warm off-white paper editorial sheet, ground #F6F3EC, card #FFFEFB, fill #EFEAE0, no borders, no shadows, no gradients, olive #4F5527 and terracotta #8A4423 accents, Hahmlet Korean serif headlines, Pretendard sans body",
+    "layout": "rounded cards 20px, inner tiles 14px, pill tags 999px, 20px gutters, borderless surfaces separated by tone, one olive primary pill button",
+    "headline_tone": "짧은 명사형 제목, Hahmlet 700. 핵심 숫자는 큰 만년필 명조 한 곳에만.",
+    "caption_tone": "날짜·출처·점수를 quiet #635D53 12.5px로 한 줄.",
+    "do": [
+      "바닥 #F6F3EC · 카드 #FFFEFB · fill #EFEAE0",
+      "제목·핵심 숫자 Hahmlet 700, 본문 Pretendard",
+      "라운드 20/14/999, 테두리 0, 그림자 0",
+      "상태 태그는 올리브·딥 그린·테라코타"
+    ],
+    "avoid": [
+      "그라데이션",
+      "박스 섀도우·테두리 카드",
+      "합성 볼드",
+      "채도 높은 원색"
+    ]
+  },
+  "evolution": {
+    "promotion": {
+      "requires_human_choice": true,
+      "min_score": 85,
+      "rule": "사용자가 직접 고른 기준작(human)은 즉시 best/로 승격한다. 점수 승격(score)은 같은 매체 루브릭 85점 이상이면서 직전 best 점수보다 높을 때만, 그리고 사용자 승인 뒤에 한다."
+    },
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "date": "2026-12-28",
+        "note": "사용자가 v3 시안 4안 중 D · 웜 페이퍼 시트를 확정해 첫 공용 팩(warm-paper-editorial)으로 채택(adopted). 팔레트·타이포·라운드·바닥선 확정, preview.png는 D_warm_sheet.png(840×1680) 사본.",
+        "by": "유자"
+      }
+    ]
+  }
+}

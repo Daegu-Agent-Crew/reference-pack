@@ -1,0 +1,342 @@
+{
+  "schema_version": "1.0",
+  "id": "column-sharp",
+  "version": "1.0.0",
+  "kind": "media",
+  "sha256": "c8d7c01909c46a39e7656df885f18bdc6ebabc69dc9ba9eda34125e01240e675",
+  "name": "칼럼 샤프",
+  "summary": "칼럼·리서치 글쓰기 지면: 종이 바탕 #F7F5EF·잉크 #141414·테라코타 포인트 #B3261E, Hahmlet 28px 제목과 Pretendard 16px·줄간격 1.8 본문. 첫 두 문장 핵심 주장·현장 실패담·가장 강력한 반론·금지 구문('가 아니라') 안티패턴을 담는다.",
+  "status": "candidate",
+  "created_at": "2026-12-31T07:00:00+09:00",
+  "updated_at": "2026-12-31T07:00:00+09:00",
+  "based_on": null,
+  "floor": {
+    "min_font_px": {
+      "body": 15,
+      "caption": 12.5,
+      "label": 12.5
+    },
+    "min_contrast": {
+      "normal_text": 4.5,
+      "large_text": 3.0,
+      "ui_component": 3.0
+    },
+    "max_overlap_count": 0,
+    "broken_links_allowed": 0,
+    "min_touch_target_px": 44,
+    "no_horizontal_overflow": true
+  },
+  "tokens": {
+    "color": {
+      "bg": "#F7F5EF",
+      "surface": "#FFFFFF",
+      "text": "#141414",
+      "text_muted": "#57534E",
+      "accent": "#B3261E",
+      "accent_text": "#FFFFFF",
+      "border": "#DAD5CA",
+      "extra": {
+        "fill": "#ECE9E1",
+        "status-pass": "#1F5C3A",
+        "status-pass-bg": "#E3EFE6",
+        "status-info": "#1D4F73",
+        "status-info-bg": "#E2ECF4",
+        "status-warn": "#8A3B12",
+        "status-warn-bg": "#F7E4D6"
+      }
+    },
+    "typography": {
+      "fonts": {
+        "sans": "'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif",
+        "serif": "'Hahmlet', 'Pretendard', Georgia, serif",
+        "mono": "ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace"
+      },
+      "scale": {
+        "display": {
+          "font": "serif",
+          "size_px": 40,
+          "weight": 700,
+          "line_height": 1.32,
+          "letter_spacing_em": -0.01
+        },
+        "headline": {
+          "font": "serif",
+          "size_px": 28,
+          "weight": 700,
+          "line_height": 1.4,
+          "letter_spacing_em": -0.02
+        },
+        "title": {
+          "font": "serif",
+          "size_px": 21,
+          "weight": 700,
+          "line_height": 1.4,
+          "letter_spacing_em": -0.015
+        },
+        "deck": {
+          "font": "sans",
+          "size_px": 17,
+          "weight": 500,
+          "line_height": 1.65,
+          "letter_spacing_em": -0.01
+        },
+        "body": {
+          "font": "sans",
+          "size_px": 16,
+          "weight": 400,
+          "line_height": 1.8,
+          "letter_spacing_em": -0.005
+        },
+        "caption": {
+          "font": "sans",
+          "size_px": 13,
+          "weight": 400,
+          "line_height": 1.5,
+          "letter_spacing_em": 0
+        },
+        "label": {
+          "font": "sans",
+          "size_px": 12.5,
+          "weight": 700,
+          "line_height": 1.4,
+          "letter_spacing_em": 0.02
+        }
+      }
+    },
+    "spacing": {
+      "xs": 4,
+      "sm": 8,
+      "md": 16,
+      "lg": 24,
+      "xl": 32,
+      "page_gutter": 20
+    },
+    "radius": {
+      "sm": 2,
+      "md": 4,
+      "lg": 8,
+      "full": 999
+    },
+    "shadow": {
+      "card": "none",
+      "accent": "none"
+    }
+  },
+  "checksums": {
+    "preview.png": "605fa5b78233a7e5aea2af5ffddeeb29898e5d9a94bacc56651daac54a73a50c",
+    "tokens.css": "fb5d66cbc776280b62d08e2b50eb2c2f527a327c57d89bf3bd1d300a98187fd1",
+    "SHA256SUMS": "f71bcda32f2ba9a97aab90a4456cc0537c5919a77d5f58189f366e3853fd16d5"
+  },
+  "font_sources": [
+    {
+      "family": "Pretendard",
+      "version": "1.3.9",
+      "license": "SIL OFL 1.1",
+      "license_url": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+      "source_url": "https://github.com/orioncactus/pretendard",
+      "cdn_url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/",
+      "note": "정적 woff2 5굵기(400/500/600/700/800)를 @font-face로 직접 로드한다. 바이너리는 이 저장소에 넣지 않는다.",
+      "files": [
+        {
+          "weight": "400",
+          "style": "normal",
+          "format": "woff2",
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Regular.woff2",
+          "sha256": "fad853f7f47c6c8b103171e7193fa095708cdcd70850a71d93aa5379e8a61d63",
+          "bytes": 765892
+        },
+        {
+          "weight": "500",
+          "style": "normal",
+          "format": "woff2",
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Medium.woff2",
+          "sha256": "d03481330eeba0659ab5b87f25ceb504a35de377dd90a0d0aba2982eb2d05e2c",
+          "bytes": 778432
+        },
+        {
+          "weight": "600",
+          "style": "normal",
+          "format": "woff2",
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-SemiBold.woff2",
+          "sha256": "c863f76a7de5c1ddc1ed8b2fa794964530774592c4f31407a84e2a2ae93f17f0",
+          "bytes": 785856
+        },
+        {
+          "weight": "700",
+          "style": "normal",
+          "format": "woff2",
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Bold.woff2",
+          "sha256": "4609c3356e536fafe38f4add0daeceb3d8595d3057bce13c428c33ddbd43d362",
+          "bytes": 791156
+        },
+        {
+          "weight": "800",
+          "style": "normal",
+          "format": "woff2",
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-ExtraBold.woff2",
+          "sha256": "dd7c1e156f508eb962acc7a33a7a1896d1e0b71e11156fad96e731689ceb6dc3",
+          "bytes": 793540
+        }
+      ]
+    },
+    {
+      "family": "Hahmlet",
+      "version": "Google Fonts v21 (variable 400–900)",
+      "license": "SIL OFL 1.1",
+      "license_url": "https://github.com/google/fonts/blob/main/ofl/hahmlet/OFL.txt",
+      "source_url": "https://github.com/google/fonts/tree/main/ofl/hahmlet",
+      "cdn_url": "https://fonts.googleapis.com/css2?family=Hahmlet:wght@400..900&display=swap",
+      "note": "HTML <head>에 Google Fonts CSS2 링크로 로드한다. 아래 파일 URL은 같은 가변 TTF의 jsDelivr GitHub CDN 사본(오프라인·번들용).",
+      "files": [
+        {
+          "weight": "400 900",
+          "style": "normal",
+          "format": "ttf",
+          "url": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/hahmlet/Hahmlet%5Bwght%5D.ttf",
+          "sha256": "892bffe530255770a7435226154a02f519055ff6bedf64254f37f21d15a59279",
+          "bytes": 3559144
+        }
+      ]
+    }
+  ],
+  "media_rules": {
+    "web": {
+      "applies": true,
+      "summary": "온라인 칼럼 읽기 페이지: 같은 종이·잉크 토큰으로 본문 16px·줄간격 1.8·60자 단 폭을 지키고, 강조는 테라코타 한 곳만.",
+      "rules": [
+        "min_font_px.body>=16 — 읽기 본문 16px·줄간격 1.8",
+        "본문 단 폭 60자 안팎(약 680px 상한), 좌우 여백 20px 이상",
+        "accent #B3261E 강조는 한 화면 한 곳(첫 주장 또는 반론 표시)",
+        "출처 링크는 글 끝에 quiet #57534E 13px로 둔다"
+      ],
+      "avoid": [
+        "본문 형광펜·그라데이션 강조",
+        "3색 이상 강조"
+      ]
+    },
+    "card": {
+      "applies": false,
+      "summary": "카드뉴스·공유 카드에는 weekly-card 팩을 쓴다(무드 카드면 warm-paper-editorial의 card 규칙).",
+      "rules": []
+    },
+    "comic": {
+      "applies": false,
+      "summary": "그림책·만화 컷에는 쓰지 않는다(그림책 전용 팩으로 대체).",
+      "rules": []
+    },
+    "column": {
+      "applies": true,
+      "summary": "칼럼·리서치 글쓰기: 첫 두 문장에 가장 날카로운 주장 하나, 실명·시기·수치의 현장 실패담 1건, 가장 강력한 반론 1개, 사실·반론 근거로 끝내기.",
+      "rules": [
+        "min_font_px.body>=16 — 본문 16px·줄간격 1.8, 한 줄 60자 안팎",
+        "첫 문단 첫 두 문장 안에 가장 날카로운 주장 하나 (cr_1_core_message 90_100)",
+        "실명·시기·수치가 있는 현장 실패담 최소 1건 — require_field_case: true, verified 사건 2건 이상",
+        "금지 구문: '가 아니라'·'때문이 아니다'·'혁신적인'·'게임체인저'·'패러다임 전환' (lint blocker)",
+        "유명 클리셰(스티브 잡스·코닥·타이타닉) 대신 실제 인물·사건명·시기의 사례를 쓴다",
+        "명확한 입장 뒤 가장 강력한 반론 하나와 그 근거를 한 단락으로 둔다",
+        "질문·교훈·요약·여운 없이 사실과 반론 근거로 끝낸다; 불릿 없는 에세이",
+        "과장 형용사 금지, 어디에나 붙는 일반론 삭제, 출처 링크·원문 발췌는 글 끝에 둔다",
+        "통과 기준 89.0 (루브릭 2.0.0-calibrated · essay 프리셋)"
+      ],
+      "avoid": [
+        "첫 문단을 정의·배경 설명으로 시작",
+        "'~가 아니라' 대비 구문·과장 형용사",
+        "질문으로 독자에게 되묻고 끝내기",
+        "불릿 목록으로 요약"
+      ]
+    },
+    "game": {
+      "applies": false,
+      "summary": "게임 HUD·타이틀에는 game-botw 팩을 쓴다.",
+      "rules": []
+    }
+  },
+  "good_examples": [],
+  "anti_patterns": [
+    {
+      "id": "banned-contrast-phrase",
+      "rule": "금지 구문 '가 아니라'·'때문이 아니다' 대비 구문을 쓰지 않는다. 무엇이 원인인지 바로 진술한다.",
+      "severity": "blocker",
+      "match_regex": "아니라|때문이 아니다",
+      "example_path": "anti/contrast-phrase-violations.md",
+      "why": "columnist_builder 프리셋 banned_phrases 1번. 2026-12-17~24 발행 글 4편 모두에서 '가 아니라/때문이 아니다'가 10회, '이·은 아니라'까지 넣으면 16회 나왔고 당시 초안·발행 경로에 검사가 없었다(이후 writer.py 치환·linter contrast_count 검사 추가).",
+      "source": "columnist-curator-agent config/presets/columnist_builder.yaml, docs/posts/ 4편"
+    },
+    {
+      "id": "hype-adjective",
+      "rule": "'혁신적인'·'게임체인저'·'패러다임 전환'·'압도적'·'전례 없는'·'대격변' 같은 과장 형용사를 쓰지 않는다.",
+      "severity": "blocker",
+      "match_regex": "혁신적인|게임체인저|패러다임 전환|압도적|전례 없는|미증유|대격변",
+      "why": "프리셋 banned_phrases와 linter HYPE_ADJECTIVES에 등록된 과장 표현이다. 전속 칼럼니스트 프롬프트도 과장 형용사 금지를 명시한다.",
+      "source": "config/presets/columnist_builder.yaml, src/gates/linter.py, 전속 칼럼니스트 프롬프트(2026-12-12)"
+    },
+    {
+      "id": "cliche-case",
+      "rule": "스티브 잡스·코닥·타이타닉 같은 유명 클리셰로 현장 실패담을 대신하지 않는다. 실명·시기·수치가 있는 사례를 쓴다.",
+      "severity": "warn",
+      "match_regex": "스티브 잡스|코닥|타이타닉|노키아|피터 드러커",
+      "why": "전속 칼럼니스트 프롬프트가 클리셰 대신 실제 인물·사건명·시기의 현장 실패담을 요구하고, 프리셋은 require_field_case: true·min_verified_facts: 2다.",
+      "source": "billkims 전속 칼럼니스트 프롬프트(2026-12-12), columnist_builder.yaml selection_criteria"
+    },
+    {
+      "id": "question-or-moral-ending",
+      "rule": "질문·교훈·요약·여운으로 끝내지 않는다. 사실과 반론 근거로 끝낸다.",
+      "severity": "warn",
+      "why": "전속 칼럼니스트 프롬프트의 마무리 규칙. 2026-12-19 발행 글은 '당신의 AI가 … 확인하는 것이 성과 측정의 시작이다'라는 교훈 문장으로 닫았다.",
+      "source": "docs/posts/2026-12-19-ai-ai.md, 전속 칼럼니스트 프롬프트"
+    },
+    {
+      "id": "background-first-opening",
+      "rule": "첫 문단을 정의·배경 설명으로 열지 않는다. 첫 두 문장 안에 가장 날카로운 주장 하나를 놓는다.",
+      "severity": "warn",
+      "why": "루브릭 cr_1_core_message 70_88 앵커가 '주제는 파악되나 핵심 메시지가 본문 중간에 묻혀 있음'이다. 핵심 주장이 뒤 문단에 오면 89.0 통과선에서 밀린다.",
+      "source": "columnist-curator-agent config/rubric_config.json cr_1_core_message anchors, pass_threshold 89.0"
+    }
+  ],
+  "prompt_slots": {
+    "image_style": "잉크 활자 중심의 칼럼 지면: 종이 #F7F5EF, 카드 #FFFFFF, fill #ECE9E1, 잉크 #141414, 포인트 테라코타 #B3261E, Hahmlet 명조 제목 + Pretendard 산세리프 본문, 그림·아이콘 없이 활자와 여백으로만 구성",
+    "layout": [
+      "제목 → 부제(deck) → 첫 문단(핵심 주장 1~2문장) → 현장 실패담 단락 → 반론 단락 → 사실·반론 근거 마무리 → 출처 링크",
+      "본문 16px·줄간격 1.8·한 줄 60자 안팎, 단락 사이 24px",
+      "강조는 원칙 1곳: accent #B3261E"
+    ],
+    "headline_tone": "명사형 또는 단정문, 20자 안팎. 과장 형용사·물음표 금지.",
+    "caption_tone": "출처는 quiet #57534E 13px, 글 끝에 링크와 원문 발췌를 붙인다.",
+    "do": [
+      "첫 두 문장 안에 가장 날카로운 주장 하나",
+      "실명·시기·수치가 있는 현장 실패담 최소 1건",
+      "가장 강력한 반론 하나와 그 근거",
+      "질문·교훈·요약·여운 없는 마무리"
+    ],
+    "avoid": [
+      "'가 아니라'·'때문이 아니다' 대비 구문",
+      "'혁신적인'·'게임체인저'·'패러다임 전환'",
+      "스티브 잡스·코닥·타이타닉 클리셰",
+      "불릿 목록·질문으로 끝내기"
+    ],
+    "banned_phrases": [
+      "가 아니라",
+      "때문이 아니다",
+      "혁신적인",
+      "게임체인저",
+      "패러다임 전환"
+    ],
+    "field_case_rule": "실명·시기가 있는 현장 사례 1건 이상 (require_field_case: true), verified 사건 2건 이상 (min_verified_facts: 2)",
+    "pass_threshold": "루브릭 2.0.0-calibrated 통과 89.0 — essay 프리셋(에세이·칼럼)"
+  },
+  "evolution": {
+    "promotion": {
+      "requires_human_choice": true,
+      "min_score": 85,
+      "rule": "사용자가 직접 고른 기준작(human)은 즉시 best/로 승격한다. 점수 승격(score)은 같은 매체 루브릭 85점 이상이면서 직전 best 점수보다 높을 때만, 그리고 사용자 승인 뒤에 한다."
+    },
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "date": "2026-12-31",
+        "note": "매체별 팩 2호 — columnist-curator-agent의 칼럼 헌법(첫 주장·현장 실패담·반론·질문으로 끝내지 않기)과 금지 구문('가 아니라') 실패 사례 4편 10회를 anti_patterns로 옮겨 candidate로 추가. preview는 840×1680 예시 렌더.",
+        "by": "유자"
+      }
+    ]
+  }
+}

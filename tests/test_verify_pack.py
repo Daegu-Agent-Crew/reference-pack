@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -313,6 +314,101 @@ class TamperTests(unittest.TestCase):
         result = vp.verify_pack_dir(self.pack_dir)
         self.assertFalse(result["checksums"]["ok"])
         self.assertEqual(result["checksums"]["files"]["preview.png"]["issue"], "missing")
+
+
+MEDIA_PACK_IDS = ("weekly-card", "column-sharp", "game-botw")
+PRIMARY_MEDIA = {"weekly-card": "card", "column-sharp": "column", "game-botw": "game"}
+
+
+class MediaPacksTests(unittest.TestCase):
+    """매체별 팩 3종이 모두 저장소 규격을 통과해야 한다."""
+
+    def test_packs_dir_has_four_packs(self):
+        dirs = sorted(p.name for p in (REPO_ROOT / "packs").iterdir()
+                      if p.is_dir() and (p / "pack.json").is_file())
+        self.assertEqual(dirs, ["column-sharp", "game-botw", "warm-paper-editorial", "weekly-card"])
+
+    def test_every_pack_passes_all_checks(self):
+        results = vp.verify_all(REPO_ROOT / "packs")
+        self.assertEqual(len(results), 4)
+        for result in results:
+            self.assertTrue(result["ok"], json.dumps(result, ensure_ascii=False, indent=2)[:4000])
+            self.assertEqual(result["tokens_css"]["matched_count"], 57, result.get("id"))
+            self.assertEqual(result["tokens_css"]["extra_ref_vars"], [], result.get("id"))
+
+    def test_media_pack_identity_and_layout(self):
+        for pack_id in MEDIA_PACK_IDS:
+            d = REPO_ROOT / "packs" / pack_id
+            pack = _load(d / "pack.json")
+            self.assertEqual(pack["id"], pack_id)
+            self.assertEqual(pack["kind"], "media")
+            self.assertEqual(pack["version"], "1.0.0")
+            self.assertEqual(pack["status"], "candidate")
+            self.assertEqual(pack["based_on"], None)
+            for rel in ("pack.json", "tokens.css", "preview.png", "README.md", "SHA256SUMS"):
+                self.assertTrue((d / rel).is_file(), f"{pack_id}/{rel}")
+            info = vp.png_info(d / "preview.png")
+            self.assertTrue(info["png"])
+            self.assertEqual((info["width"], info["height"]), (840, 1680))
+
+    def test_media_pack_sha256sums_match_files(self):
+        for pack_id in MEDIA_PACK_IDS:
+            d = REPO_ROOT / "packs" / pack_id
+            lines = (d / "SHA256SUMS").read_text(encoding="utf-8").strip().splitlines()
+            entries = {}
+            for line in lines:
+                digest, name = line.split("  ", 1)
+                entries[name] = digest
+            self.assertEqual(sorted(entries), ["preview.png", "tokens.css"], pack_id)
+            for name, digest in entries.items():
+                self.assertEqual(vp.sha256_file(d / name), digest, f"{pack_id}/{name}")
+            pack = _load(d / "pack.json")
+            self.assertEqual(pack["checksums"]["SHA256SUMS"], vp.sha256_file(d / "SHA256SUMS"))
+
+    def test_media_rules_cover_all_five_with_primary_true(self):
+        for pack_id in MEDIA_PACK_IDS:
+            pack = _load(REPO_ROOT / "packs" / pack_id / "pack.json")
+            self.assertEqual(sorted(pack["media_rules"]), ["card", "column", "comic", "game", "web"])
+            primary = PRIMARY_MEDIA[pack_id]
+            self.assertTrue(pack["media_rules"][primary]["applies"], pack_id)
+            self.assertGreaterEqual(len(pack["media_rules"][primary]["rules"]), 5, pack_id)
+            self.assertGreaterEqual(len(pack["anti_patterns"]), 3, pack_id)
+
+    def test_media_packs_are_candidate_with_empty_best(self):
+        for pack_id in MEDIA_PACK_IDS:
+            pack = _load(REPO_ROOT / "packs" / pack_id / "pack.json")
+            self.assertTrue(pack["evolution"]["promotion"]["requires_human_choice"])
+            self.assertEqual(pack["good_examples"], [])
+
+    def test_anti_pattern_sources_exist_and_regexes_compile(self):
+        for pack_id in MEDIA_PACK_IDS:
+            d = REPO_ROOT / "packs" / pack_id
+            pack = _load(d / "pack.json")
+            for ap in pack["anti_patterns"]:
+                if "example_path" in ap:
+                    self.assertTrue((d / ap["example_path"]).is_file(), f"{pack_id}/{ap['example_path']}")
+                if "match_regex" in ap:
+                    re.compile(ap["match_regex"])
+
+    def test_column_sharp_regex_catches_real_violation(self):
+        d = REPO_ROOT / "packs" / "column-sharp"
+        pack = _load(d / "pack.json")
+        regexes = {ap["id"]: re.compile(ap["match_regex"]) for ap in pack["anti_patterns"] if "match_regex" in ap}
+        anti = (d / "anti" / "contrast-phrase-violations.md").read_text(encoding="utf-8")
+        self.assertGreaterEqual(len(regexes["banned-contrast-phrase"].findall(anti)), 16)
+
+    def test_cli_passes_all_four_packs(self):
+        import io
+        from contextlib import redirect_stdout
+
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(vp.main([]), 0)
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            self.assertEqual(vp.main(["--json"]), 0)
+        data = json.loads(buf.getvalue())
+        self.assertTrue(data["ok"])
+        self.assertEqual(len(data["packs"]), 4)
 
 
 class CliTests(unittest.TestCase):

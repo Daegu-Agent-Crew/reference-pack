@@ -1,8 +1,8 @@
 # 대구루 레퍼런스 시스템 규격 (reference-pack v1.0)
 
-- 상태: **정식 1판** — 공용 팩 `warm-paper-editorial@1.0.0` 채택(adopted) (2026-12-28)
+- 상태: **정식 1판** — 공용 무드 팩 `warm-paper-editorial@1.0.0` 채택(adopted) (2026-12-28) · 매체별 팩 3종 `weekly-card`·`column-sharp`·`game-botw` 추가(candidate, 2026-12-31)
 - 위치: `Daegu-Agent-Crew/reference-pack`
-- 짝 파일: [`schemas/reference-pack.schema.json`](./schemas/reference-pack.schema.json) (JSON Schema Draft 2020-12) · [`packs/warm-paper-editorial/`](./packs/warm-paper-editorial/) · [`scripts/verify_pack.py`](./scripts/verify_pack.py)
+- 짝 파일: [`schemas/reference-pack.schema.json`](./schemas/reference-pack.schema.json) (JSON Schema Draft 2020-12) · [`packs/warm-paper-editorial/`](./packs/warm-paper-editorial/) · [`packs/weekly-card/`](./packs/weekly-card/) · [`packs/column-sharp/`](./packs/column-sharp/) · [`packs/game-botw/`](./packs/game-botw/) · [`scripts/verify_pack.py`](./scripts/verify_pack.py)
 
 ---
 
@@ -26,6 +26,7 @@ packs/<id>/                      예: packs/warm-paper-editorial/
   tokens.css                     ← CSS Custom Properties 구현 (필수 · 체크섬 대상)
   preview.png                    ← 대표 렌더 미리보기 (필수 · 체크섬 대상)
   README.md                      ← 적용법(import / pack.json 참조)
+  SHA256SUMS                     ← (매체별 팩) preview.png·tokens.css sha256sum 목록 — pack.json.checksums에 포함
   best/                          ← (생겨나면) 승격된 기준작
     <날짜>-<이름>.png|md|json
   anti/                          ← (선택) 실제 실패 사례 이미지·글이 있으면
@@ -294,3 +295,20 @@ CI(`.github/workflows/ci.yml`)는 Python 3.11·3.12에서 `verify_pack.py`와 `u
 | 미리보기 | `preview.png` 840×1680 (`D_warm_sheet.png` 사본 · sha256 `9d861f57…`) |
 
 상세 토큰·매체 규칙은 [`packs/warm-paper-editorial/pack.json`](./packs/warm-paper-editorial/pack.json), 적용법은 [`packs/warm-paper-editorial/README.md`](./packs/warm-paper-editorial/README.md).
+
+---
+
+## 10. 매체별 팩 3종 (2026-12-31 · candidate)
+
+같은 스키마·바닥선·검증기(`verify_pack.py`)를 그대로 쓰면서 매체별로 tokens·media_rules·anti_patterns·prompt_slots만 갈아 끼운 첫 매체별 팩들입니다. 셋 다 `kind: "media"`, `version: "1.0.0"`, `status: "candidate"`이며 사용자 채택 전까지 `adopted`로 올리지 않습니다.
+
+| 팩 | 매체 | 기준 저장소·자료 | 핵심 | 대비 실측 (일반 / 큰 글자 / UI) | preview |
+|---|---|---|---|---|---|
+| [`weekly-card`](./packs/weekly-card/) | 주간 활동 카드 1장 | `agent-weekly-card` 2026-12-30 카드 SVG·근거 노트 | 바닥 `#0D1730`·블록 `#173650`/`#30334D`/`#1C2C48`·teal/amber/lavender, 1장 요약(헤더·번호 블록 3개·근거 문장·발행일), 자가복제·미확인 뭉갬 안티패턴 | 7.14:1 / 12.5:1 / 7.56:1 | 840×1680 |
+| [`column-sharp`](./packs/column-sharp/) | 칼럼·리서치 글쓰기 | `columnist-curator-agent` 전속 칼럼니스트 헌법·프리셋·발행 글 4편 | 종이 `#F7F5EF`·잉크 `#141414`·테라코타 `#B3261E`, Hahmlet 제목 + 본문 16px·줄간격 1.8, 첫 주장·현장 실패담·반론·금지 구문(`가 아니라`) 안티패턴 | 5.39:1 / 15.18:1 / 5.39:1 | 840×1680 |
+| [`game-botw`](./packs/game-botw/) | 웹·3D 게임 HUD | `game-studio-infra` `skills/style-packs/zelda-botw`·`qa-thresholds.json`·`mobile-ux-checklist.md` | 봇와이드 팔레트 7색·조명·안개·카메라·QA 수치를 `color.extra`·`prompt_slots`에 고정(읽기 전용 `--game-*`), 어두운 HUD 크롬 `#101C19`/`#172A25`/`#A8D26D`, 하드코딩 금지 안티패턴 | 6.9:1 / 11.39:1 / 6.9:1 | 840×1680 |
+
+- 셋 다 `tokens.css`의 `--ref-*` 토큰 57/57이 `pack.json`과 일치하고, `preview.png` 840×1680·Pretendard 400~800 `@font-face`·Hahmlet 안내·글꼴 바이너리 미포함 검사를 통과합니다.
+- 매체별 팩은 `checksums`에 `preview.png`·`tokens.css`와 함께 `SHA256SUMS`(두 파일의 sha256sum 목록)를 넣습니다.
+- 각 팩의 `anti/` 폴더에 규칙의 근거가 된 실제 실패 사례를 두었습니다: `weekly-card/anti/self-clone-20261230.md`·`anti/unverified-as-zero-20261221-30.md`, `column-sharp/anti/contrast-phrase-violations.md`, `game-botw/anti/hardcoded-colors.md`.
+- 쓰지 않는 매체의 `media_rules`는 `applies: false`+`rules: []`로 두고, 어떤 팩으로 대체하는지 `summary`에 적습니다(예: `weekly-card`의 `column` → `column-sharp`, `game-botw`의 `web` → `warm-paper-editorial`).

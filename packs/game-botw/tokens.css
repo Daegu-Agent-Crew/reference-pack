@@ -1,0 +1,250 @@
+/*!
+ * reference-pack · game-botw · tokens.css (v1.0.0)
+ * Daegu-Agent-Crew/reference-pack — packs/game-botw
+ * 규격: SPEC.md (schema_version 1.0) · 스키마: schemas/reference-pack.schema.json
+ *
+ * 무드: 봇와이드 오픈에어 HUD — 어두운 숲토 바닥(#101C19) · 패널(#172A25) · fill(#1F3831)
+ *  *       글자(#F2F5E8 / quiet #B4C6B8) · 포인트 라임(#A8D26D) · 상태 초록(#9BD07A) · 하늘(#9AD4E0) · 앰버(#F2B36B)
+ *  *       아트 팔레트 원본 7색은 아래 --game-* 변수 · pack.json color.extra에 보존
+ *  *       Pretendard HUD(본문 15px·라벨 12.5px) · 라운드 10/6/16/999 · HUD 패널 그림자
+ * 바닥선(floor): 본문 15px+ · 캡션·라벨 12.5px+ · WCAG AA 4.5:1 · 겹침 0 · 터치 44px+
+ *
+ * ── 글꼴 안내 (바이너리는 저장소에 넣지 않는다. 출처·버전·SHA-256은 pack.json font_sources) ──
+ * 1) Pretendard v1.3.9 (SIL OFL 1.1) — 아래 @font-face 5굵기(400/500/600/700/800)를
+ *    jsDelivr 공식 GitHub CDN에서 그대로 로드한다.
+ * 2) Hahmlet (SIL OFL 1.1, variable 400–900) — HTML <head>에 Google Fonts 링크 한 줄을 추가한다:
+ *      <link rel="preconnect" href="https://fonts.googleapis.com">
+ *      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ *      <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400..900&display=swap" rel="stylesheet">
+ * 3) 합성 볼드 금지: 화면 전역에 `* { font-synthesis: none; }` 를 둔다. 굵기는 정식 파일로만 낸다.
+ */
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* 표면 */
+  --ref-ground: #101C19;
+  --ref-card: #172A25;
+  --ref-fill: #1F3831;
+
+  /* 글자 */
+  --ref-text: #F2F5E8;
+  --ref-quiet: #B4C6B8;
+
+  /* 포인트 · 잔선 */
+  --ref-key: #A8D26D;
+  --ref-on-key: #10201A;
+  --ref-line: #2F4A43;
+
+  /* 상태 */
+  --ref-status-pass: #9BD07A;
+  --ref-status-pass-bg: #1E3A2B;
+  --ref-status-info: #9AD4E0;
+  --ref-status-info-bg: #17333B;
+  --ref-status-warn: #F2B36B;
+  --ref-status-warn-bg: #3A2A17;
+
+  /* 봇와이드(zelda-botw) 아트 팔레트 — game-studio-infra skills/style-packs/zelda-botw/assets/tokens.json
+     pack.json color.extra 에 원본 보존 (CSS 토큰 매핑 대상 아님 · HUD 글자에 직접 쓰지 않는다) */
+  --game-sky: #84A8B1;
+  --game-foliage: #AAC982;
+  --game-terrain: #86AD8D;
+  --game-accent: #83AD53;
+  --game-highlight: #D9E4C9;
+  --game-shadow: #647970;
+  --game-haze: #A4AA94;
+  --game-region-sky: #A1BBB4;
+  --game-region-mid: #93A88D;
+  --game-region-ground: #9DAB80;
+
+  /* 라운드 */
+  --ref-radius-sm: 6px;
+  --ref-radius-md: 10px;
+  --ref-radius-lg: 16px;
+  --ref-radius-full: 999px;
+
+  /* 간격 */
+  --ref-space-xs: 4px;
+  --ref-space-sm: 8px;
+  --ref-space-md: 12px;
+  --ref-space-lg: 16px;
+  --ref-space-xl: 24px;
+  --ref-page-gutter: 12px;
+
+  /* 그림자 */
+  --ref-shadow-card: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --ref-shadow-accent: none;
+
+  /* 글꼴 */
+  --ref-font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --ref-font-display: 'Hahmlet', 'Pretendard', Georgia, serif;
+  --ref-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* 타입 스케일 — 단계마다 size / weight / line-height / letter-spacing */
+  --ref-display-size: 38px;
+  --ref-display-weight: 800;
+  --ref-display-line-height: 1.15;
+  --ref-display-letter-spacing: -0.02em;
+  --ref-headline-size: 24px;
+  --ref-headline-weight: 800;
+  --ref-headline-line-height: 1.25;
+  --ref-headline-letter-spacing: -0.02em;
+  --ref-title-size: 18px;
+  --ref-title-weight: 700;
+  --ref-title-line-height: 1.3;
+  --ref-title-letter-spacing: -0.015em;
+  --ref-deck-size: 16px;
+  --ref-deck-weight: 600;
+  --ref-deck-line-height: 1.45;
+  --ref-deck-letter-spacing: -0.01em;
+  --ref-body-size: 15px;
+  --ref-body-weight: 500;
+  --ref-body-line-height: 1.55;
+  --ref-body-letter-spacing: -0.005em;
+  --ref-caption-size: 12.5px;
+  --ref-caption-weight: 400;
+  --ref-caption-line-height: 1.4;
+  --ref-caption-letter-spacing: 0em;
+  --ref-label-size: 12.5px;
+  --ref-label-weight: 700;
+  --ref-label-line-height: 1.3;
+  --ref-label-letter-spacing: 0.04em;
+}
+
+/* ── 유틸리티 (선택 — 그대로 옮겨 쓰거나 클래스만 가져다 붙인다) ───────────── */
+
+.ref-surface {
+  background: var(--ref-ground);
+  color: var(--ref-text);
+  font-family: var(--ref-font-body);
+  font-synthesis: none;
+}
+
+.ref-card {
+  background: var(--ref-card);
+  border-radius: var(--ref-radius-md);
+  box-shadow: var(--ref-shadow-card);
+}
+
+.ref-fill {
+  background: var(--ref-fill);
+  border-radius: var(--ref-radius-sm);
+}
+
+.ref-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35em 0.7em;
+  border: 0;
+  border-radius: var(--ref-radius-full);
+  font-family: var(--ref-font-body);
+  font-size: var(--ref-label-size);
+  font-weight: var(--ref-label-weight);
+  line-height: var(--ref-label-line-height);
+  letter-spacing: var(--ref-label-letter-spacing);
+}
+
+.ref-display {
+  font-family: var(--ref-font-body);
+  font-size: var(--ref-display-size);
+  font-weight: var(--ref-display-weight);
+  line-height: var(--ref-display-line-height);
+  letter-spacing: var(--ref-display-letter-spacing);
+}
+.ref-headline {
+  font-family: var(--ref-font-body);
+  font-size: var(--ref-headline-size);
+  font-weight: var(--ref-headline-weight);
+  line-height: var(--ref-headline-line-height);
+  letter-spacing: var(--ref-headline-letter-spacing);
+}
+.ref-title {
+  font-family: var(--ref-font-body);
+  font-size: var(--ref-title-size);
+  font-weight: var(--ref-title-weight);
+  line-height: var(--ref-title-line-height);
+  letter-spacing: var(--ref-title-letter-spacing);
+}
+.ref-deck {
+  font-family: var(--ref-font-body);
+  font-size: var(--ref-deck-size);
+  font-weight: var(--ref-deck-weight);
+  line-height: var(--ref-deck-line-height);
+  letter-spacing: var(--ref-deck-letter-spacing);
+}
+.ref-body {
+  font-family: var(--ref-font-body);
+  font-size: var(--ref-body-size);
+  font-weight: var(--ref-body-weight);
+  line-height: var(--ref-body-line-height);
+  letter-spacing: var(--ref-body-letter-spacing);
+}
+.ref-caption {
+  font-family: var(--ref-font-body);
+  font-size: var(--ref-caption-size);
+  font-weight: var(--ref-caption-weight);
+  line-height: var(--ref-caption-line-height);
+  letter-spacing: var(--ref-caption-letter-spacing);
+  color: var(--ref-quiet);
+}
+.ref-label {
+  font-family: var(--ref-font-body);
+  font-size: var(--ref-label-size);
+  font-weight: var(--ref-label-weight);
+  line-height: var(--ref-label-line-height);
+  letter-spacing: var(--ref-label-letter-spacing);
+}
+
+.ref-key {
+  background: var(--ref-key);
+  color: var(--ref-on-key);
+  border: 0;
+  border-radius: var(--ref-radius-full);
+}
+
+.ref-status {
+  border: 0;
+  border-radius: var(--ref-radius-full);
+}
+.ref-status--pass { color: var(--ref-status-pass); background: var(--ref-status-pass-bg); }
+.ref-status--info { color: var(--ref-status-info); background: var(--ref-status-info-bg); }
+.ref-status--warn { color: var(--ref-status-warn); background: var(--ref-status-warn-bg); }
+
+.ref-focus:focus-visible {
+  outline: 2px solid var(--ref-key);
+  outline-offset: 2px;
+}

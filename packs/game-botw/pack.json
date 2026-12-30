@@ -1,0 +1,407 @@
+{
+  "schema_version": "1.0",
+  "id": "game-botw",
+  "version": "1.0.0",
+  "kind": "media",
+  "sha256": "0fdfab212237d703dd81c1ad76e804e3e44d2aad949ec0a52d4de5fa841e28ae",
+  "name": "봇와이드 오픈에어 HUD",
+  "summary": "웹·3D 게임 HUD용: 봇와이드(zelda-botw) 스타일 팩 팔레트 7색과 조명·안개·카메라·QA 수치를 color.extra·prompt_slots에 고정하고, 어두운 UI 크롬(#101C19·#172A25·#A8D26D) 위에서 본문 15px·터치 44px·AA 대비로 HUD를 읽히게 한다. 색·수치 하드코딩 금지.",
+  "status": "candidate",
+  "created_at": "2026-12-31T07:00:00+09:00",
+  "updated_at": "2026-12-31T07:00:00+09:00",
+  "based_on": null,
+  "floor": {
+    "min_font_px": {
+      "body": 15,
+      "caption": 12.5,
+      "label": 12.5
+    },
+    "min_contrast": {
+      "normal_text": 4.5,
+      "large_text": 3.0,
+      "ui_component": 3.0
+    },
+    "max_overlap_count": 0,
+    "broken_links_allowed": 0,
+    "min_touch_target_px": 44,
+    "no_horizontal_overflow": true
+  },
+  "tokens": {
+    "color": {
+      "bg": "#101C19",
+      "surface": "#172A25",
+      "text": "#F2F5E8",
+      "text_muted": "#B4C6B8",
+      "accent": "#A8D26D",
+      "accent_text": "#10201A",
+      "border": "#2F4A43",
+      "extra": {
+        "fill": "#1F3831",
+        "status-pass": "#9BD07A",
+        "status-pass-bg": "#1E3A2B",
+        "status-info": "#9AD4E0",
+        "status-info-bg": "#17333B",
+        "status-warn": "#F2B36B",
+        "status-warn-bg": "#3A2A17",
+        "botw-sky": "#84a8b1",
+        "botw-foliage": "#aac982",
+        "botw-terrain": "#86ad8d",
+        "botw-accent": "#83ad53",
+        "botw-highlight": "#d9e4c9",
+        "botw-shadow": "#647970",
+        "botw-haze": "#a4aa94",
+        "botw-region-sky": "#a1bbb4",
+        "botw-region-mid": "#93a88d",
+        "botw-region-ground": "#9dab80"
+      }
+    },
+    "typography": {
+      "fonts": {
+        "sans": "'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif",
+        "serif": "'Hahmlet', 'Pretendard', Georgia, serif",
+        "mono": "ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace"
+      },
+      "scale": {
+        "display": {
+          "font": "sans",
+          "size_px": 38,
+          "weight": 800,
+          "line_height": 1.15,
+          "letter_spacing_em": -0.02
+        },
+        "headline": {
+          "font": "sans",
+          "size_px": 24,
+          "weight": 800,
+          "line_height": 1.25,
+          "letter_spacing_em": -0.02
+        },
+        "title": {
+          "font": "sans",
+          "size_px": 18,
+          "weight": 700,
+          "line_height": 1.3,
+          "letter_spacing_em": -0.015
+        },
+        "deck": {
+          "font": "sans",
+          "size_px": 16,
+          "weight": 600,
+          "line_height": 1.45,
+          "letter_spacing_em": -0.01
+        },
+        "body": {
+          "font": "sans",
+          "size_px": 15,
+          "weight": 500,
+          "line_height": 1.55,
+          "letter_spacing_em": -0.005
+        },
+        "caption": {
+          "font": "sans",
+          "size_px": 12.5,
+          "weight": 400,
+          "line_height": 1.4,
+          "letter_spacing_em": 0
+        },
+        "label": {
+          "font": "sans",
+          "size_px": 12.5,
+          "weight": 700,
+          "line_height": 1.3,
+          "letter_spacing_em": 0.04
+        }
+      }
+    },
+    "spacing": {
+      "xs": 4,
+      "sm": 8,
+      "md": 12,
+      "lg": 16,
+      "xl": 24,
+      "page_gutter": 12
+    },
+    "radius": {
+      "sm": 6,
+      "md": 10,
+      "lg": 16,
+      "full": 999
+    },
+    "shadow": {
+      "card": "0 8px 24px rgba(0, 0, 0, 0.4)",
+      "accent": "none"
+    }
+  },
+  "checksums": {
+    "preview.png": "73e9a337499e8aed1ff6eca0b1f36a9ba6c7126a3628e39006b8e2337afd8b7f",
+    "tokens.css": "807e81c8ab52f549f90b866ef003375a1ac750cd0c49584b15a1e68cf64b687e",
+    "SHA256SUMS": "f783d57200b6455758dadf285e8a7ab37b4419d79653d8436368be2e61763402"
+  },
+  "font_sources": [
+    {
+      "family": "Pretendard",
+      "version": "1.3.9",
+      "license": "SIL OFL 1.1",
+      "license_url": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+      "source_url": "https://github.com/orioncactus/pretendard",
+      "cdn_url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/",
+      "note": "정적 woff2 5굵기(400/500/600/700/800)를 @font-face로 직접 로드한다. 바이너리는 이 저장소에 넣지 않는다.",
+      "files": [
+        {
+          "weight": "400",
+          "style": "normal",
+          "format": "woff2",
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Regular.woff2",
+          "sha256": "fad853f7f47c6c8b103171e7193fa095708cdcd70850a71d93aa5379e8a61d63",
+          "bytes": 765892
+        },
+        {
+          "weight": "500",
+          "style": "normal",
+          "format": "woff2",
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Medium.woff2",
+          "sha256": "d03481330eeba0659ab5b87f25ceb504a35de377dd90a0d0aba2982eb2d05e2c",
+          "bytes": 778432
+        },
+        {
+          "weight": "600",
+          "style": "normal",
+          "format": "woff2",
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-SemiBold.woff2",
+          "sha256": "c863f76a7de5c1ddc1ed8b2fa794964530774592c4f31407a84e2a2ae93f17f0",
+          "bytes": 785856
+        },
+        {
+          "weight": "700",
+          "style": "normal",
+          "format": "woff2",
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Bold.woff2",
+          "sha256": "4609c3356e536fafe38f4add0daeceb3d8595d3057bce13c428c33ddbd43d362",
+          "bytes": 791156
+        },
+        {
+          "weight": "800",
+          "style": "normal",
+          "format": "woff2",
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-ExtraBold.woff2",
+          "sha256": "dd7c1e156f508eb962acc7a33a7a1896d1e0b71e11156fad96e731689ceb6dc3",
+          "bytes": 793540
+        }
+      ]
+    },
+    {
+      "family": "Hahmlet",
+      "version": "Google Fonts v21 (variable 400–900)",
+      "license": "SIL OFL 1.1",
+      "license_url": "https://github.com/google/fonts/blob/main/ofl/hahmlet/OFL.txt",
+      "source_url": "https://github.com/google/fonts/tree/main/ofl/hahmlet",
+      "cdn_url": "https://fonts.googleapis.com/css2?family=Hahmlet:wght@400..900&display=swap",
+      "note": "HTML <head>에 Google Fonts CSS2 링크로 로드한다. 아래 파일 URL은 같은 가변 TTF의 jsDelivr GitHub CDN 사본(오프라인·번들용).",
+      "files": [
+        {
+          "weight": "400 900",
+          "style": "normal",
+          "format": "ttf",
+          "url": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/hahmlet/Hahmlet%5Bwght%5D.ttf",
+          "sha256": "892bffe530255770a7435226154a02f519055ff6bedf64254f37f21d15a59279",
+          "bytes": 3559144
+        }
+      ]
+    }
+  ],
+  "media_rules": {
+    "web": {
+      "applies": false,
+      "summary": "게임 밖 웹앱·대시보드에는 warm-paper-editorial을 쓴다. 게임 타이틀·HUD·결과 화면만 이 팩의 game 규칙을 적용한다.",
+      "rules": []
+    },
+    "card": {
+      "applies": false,
+      "summary": "공유 카드·뉴스 카드에는 weekly-card 또는 warm-paper-editorial의 card 규칙을 쓴다.",
+      "rules": []
+    },
+    "comic": {
+      "applies": false,
+      "summary": "그림책·만화 컷에는 쓰지 않는다(그림책 전용 팩으로 대체).",
+      "rules": []
+    },
+    "column": {
+      "applies": false,
+      "summary": "칼럼·문서에는 column-sharp 팩을 쓴다.",
+      "rules": []
+    },
+    "game": {
+      "applies": true,
+      "summary": "봇와이드(zelda-botw) 팔레트·조명 바닥선으로 3D 오픈에어 화면을 잠그고, HUD는 44px 터치·AA 대비·최소 글자로 읽히게 한다.",
+      "rules": [
+        "min_font_px.body>=15 — HUD 본문 15px 이상, 캡션·라벨 12.5px 이상 (360px 폭에서도 clamp()로 유지)",
+        "팔레트 고정: sky #84a8b1 · foliage #aac982 · terrain #86ad8d · accent #83ad53 · highlight #d9e4c9 · shadow #647970 · haze #a4aa94 — 하드코딩 금지, style pack 토큰에서만 읽는다",
+        "조명: key azimuth 315° · cel bands 4 · rim 0.537 · bloom 0.709/0.325 · shadow softness 0.575 · contrast 0.396",
+        "안개: haze #a1bbb4 · strength 0.1868 · horizon 36.7%. shadow는 #647970 쪽(순수 검정 금지), highlight는 #d9e4c9(순수 흰색 금지)",
+        "카메라: FOV 70° · offset (0, 1.7, 4.5) · pitch -8° · subject 18% · layers far .085/mid .171/near .218",
+        "UI: accent #83ad53 · safe margin 3.5% · HUD 면적 2.3% 이하 · 터치 44×44px 이상 · 상하단 safe-area 안쪽 · 겹침 0",
+        "QA: palette ΔE 평균 ≤10 · p90 ≤15 · 영역 ≤13 · accent ≤18 · luminance ≤8 · saturation ≤0.07 · histogram L1 ≤0.5",
+        "QA 계속: contrast ratio 0.55~1.85 · console errors 0 · draw calls ≤100",
+        "위험·상태는 색만으로 구분하지 않는다 — 길이·숫자·라벨 병기",
+        "3단계: 1단계 플레이어블 1방 → 2단계 아트·이펙트 폴리싱(HUD 가독성) → 3단계 실플레이 피드백"
+      ],
+      "avoid": [
+        "순수 검정(#000000) 그림자 · 순수 흰색(#ffffff) 하이라이트",
+        "검은 외곽선",
+        "코드에 색·수치 하드코딩",
+        "채도 일괄 부스트(전역 saturation)",
+        "HUD 글자 12.5px 미만 · 터치 44px 미만"
+      ]
+    }
+  },
+  "good_examples": [],
+  "anti_patterns": [
+    {
+      "id": "hardcoded-palette",
+      "rule": "게임 색을 코드에 하드코딩하지 않는다. 봇와이드 팔레트는 style pack(tokens.json · color.extra)에서만 읽는다.",
+      "severity": "blocker",
+      "match_regex": "#[0-9a-fA-F]{6}\\b",
+      "example_path": "anti/hardcoded-colors.md",
+      "why": "2026-12-28 실측: apps/lanebound-3d/src 5개 파일에 hex 색 리터럴 138개, style-packs/tokens.json 참조 0회. fog 0xa4aa94(#a4aa94)도 리터럴로 박혀 있었다.",
+      "source": "Daegu-Agent-Crew/game-studio-infra apps/lanebound-3d/src, docs/style-pipeline-contract.md"
+    },
+    {
+      "id": "pure-black-shadow",
+      "rule": "그림자에 순수 검정(#000000)을 쓰지 않는다. 그림자는 #647970 쪽으로 기울인다.",
+      "severity": "blocker",
+      "match_regex": "#000000|#000\\b|0x000000",
+      "why": "shader-tokens.glsl: shadow tint (never pure black). negative_prompt도 pure black shadows를 금지한다.",
+      "source": "skills/style-packs/zelda-botw/assets/shader-tokens.glsl, prompts/prompts.json"
+    },
+    {
+      "id": "pure-white-highlight",
+      "rule": "하이라이트를 #ffffff로 날리지 않는다. 하이라이트는 #d9e4c9에서 멈춘다.",
+      "severity": "warn",
+      "match_regex": "#ffffff|#fff\\b|0xffffff",
+      "why": "style_lock: highlights clamp at #d9e4c9, never #ffffff. negative_prompt: pure white blown highlights.",
+      "source": "skills/style-packs/zelda-botw/prompts/prompts.json"
+    },
+    {
+      "id": "black-outline",
+      "rule": "검은 외곽선을 쓰지 않는다. 실루엣은 명도와 안개로, 내부 형태는 명도로만 구분한다.",
+      "severity": "warn",
+      "why": "style_lock: no black outlines — silhouettes separate by value and haze, interior forms by value only.",
+      "source": "skills/style-packs/zelda-botw/prompts/prompts.json"
+    },
+    {
+      "id": "global-saturation-boost",
+      "rule": "전역 채도 부스트를 쓰지 않는다. 평균 채도 0.23을 유지하고 색상(hue)을 따로 조정한다.",
+      "severity": "warn",
+      "why": "style_lock: mean saturation 0.23 — separate hues, never a global saturation boost.",
+      "source": "skills/style-packs/zelda-botw/prompts/prompts.json"
+    },
+    {
+      "id": "tiny-hud-or-touch",
+      "rule": "HUD 라벨·캡션 12.5px 미만, 터치 타깃 44px 미만, HUD 겹침을 허용하지 않는다.",
+      "severity": "blocker",
+      "why": "모바일 체크리스트는 HUD clamp(11px,…)와 36~44px 버튼을 적지만, reference-pack floor가 본문 15px·캡션/라벨 12.5px·터치 44px·겹침 0으로 더 엄격하다.",
+      "source": "game-studio-infra docs/mobile-ux-checklist.md, reference-pack SPEC.md floor"
+    },
+    {
+      "id": "over-drawcall-budget",
+      "rule": "드로우콜 100을 넘기지 않는다(qa-thresholds maxDrawCalls 100).",
+      "severity": "warn",
+      "why": "template-game·lanebound-3d·skyblade-3d·lanebound-2d·circuit-knockout 모두 maxDrawCalls 100이 QA 차단 상한이다.",
+      "source": "game-studio-infra qa-thresholds.json"
+    },
+    {
+      "id": "ui-labels-baked-in-art",
+      "rule": "UI 라벨·문자를 게임 아트 텍스처에 굽지 않는다.",
+      "severity": "warn",
+      "why": "negative_prompt가 'UI labels baked into the art'를 금지하고, HUD는 HTML/CSS 레이어로 얹는다.",
+      "source": "skills/style-packs/zelda-botw/prompts/prompts.json, docs/mobile-ux-checklist.md §1"
+    }
+  ],
+  "prompt_slots": {
+    "image_style": "The Legend of Zelda: Breath of the Wild stylised game look; stylised painterly realism, soft cel banding, strong aerial perspective; palette locked to sky #84a8b1, foliage #aac982, terrain #86ad8d, accent #83ad53, highlight #d9e4c9, shadow #647970, haze #a4aa94; 4-band cel ramp (terminators softened to 0.57); shadows tinted toward #647970, never #000000; highlights clamp at #d9e4c9, never #ffffff; rim light 0.54 in #a4aa94 on the left silhouette; aerial perspective: haze #a4aa94 at strength 0.19 from a horizon at 37.0% of frame height; mean saturation 0.23 — separate hues, never a global saturation boost; midtones held at L*70; key light azimuth 315°; no black outlines — silhouettes separate by value and haze, interior forms by value only.",
+    "layout": [
+      "세로 9:16(360×640 최소, 390×844 기준), 상단 HUD는 safe-area 안쪽, 하단 20%는 엄지 조작 영역",
+      "HUD 패널 rgba(16,28,25,0.72)+blur(4px), 라운드 10px, 글자 floor 12.5px 이상",
+      "우상단 재시작/일시정지 44px 버튼 1개, HUD는 pointer-events:none·버튼만 auto",
+      "색만으로 상태 구분 금지 — 길이·숫자·라벨 병기"
+    ],
+    "headline_tone": "짧은 명령형·사실형. 타이틀 1줄, 결과 화면은 도달 웨이브·시간·처치 수.",
+    "caption_tone": "HUD 라벨은 대문자·자간 0.04em, 숫자는 tabular-nums.",
+    "do": [
+      "팔레트 7색과 조명·안개·카메라 수치를 style pack에서 읽는다",
+      "그림자는 #647970 쪽, 하이라이트는 #d9e4c9에서 멈춘다",
+      "HUD 터치 44px 이상 · 겹침 0 · AA 대비 4.5:1",
+      "드로우콜 100 이하 · 콘솔 에러 0"
+    ],
+    "avoid": [
+      "순수 검정 그림자 · 순수 흰색 하이라이트",
+      "검은 외곽선 · 전역 채도 부스트",
+      "코드에 hex 색·수치 하드코딩",
+      "아트 텍스처에 구운 UI 라벨"
+    ],
+    "palette_hex": [
+      "sky #84a8b1",
+      "foliage #aac982",
+      "terrain #86ad8d",
+      "accent #83ad53",
+      "highlight #d9e4c9",
+      "shadow #647970",
+      "haze #a4aa94"
+    ],
+    "lighting_floor": [
+      "key_azimuth_deg 315",
+      "cel_bands 4",
+      "rim_strength 0.537",
+      "bloom_threshold 0.709",
+      "bloom_strength 0.325",
+      "shadow_softness 0.575",
+      "contrast 0.396"
+    ],
+    "atmosphere": [
+      "haze_color #a1bbb4",
+      "haze_strength 0.1868",
+      "horizon_ratio 0.3674"
+    ],
+    "camera": [
+      "fov_deg 70",
+      "offset (0, 1.7, 4.5)",
+      "pitch_deg -8",
+      "subject_screen_ratio 0.18",
+      "layer_ratios far 0.085 · mid 0.171 · near 0.218"
+    ],
+    "qa_thresholds": [
+      "maxPaletteDeltaE ≤ 10.0",
+      "maxPaletteDeltaEP90 ≤ 15.0",
+      "maxRegionDeltaE ≤ 13.0",
+      "maxAccentDeltaE ≤ 18.0",
+      "maxLuminanceDelta ≤ 8.0",
+      "maxSaturationDelta ≤ 0.07",
+      "maxHistogramL1 ≤ 0.5",
+      "contrastRatioRange 0.55~1.85",
+      "maxConsoleErrors 0",
+      "maxDrawCalls 100"
+    ],
+    "negative_prompt": "photorealistic photograph, PBR metallic/roughness realism, glossy plastic sheen, black outline everywhere, pure black shadows, pure white blown highlights, oversaturated neon palette, HDR bloom over the whole frame, heavy vignette, lens dirt, chromatic aberration wider than the frame edge, text, caption, watermark, signature, UI labels baked into the art, direct copy of the source game's character, logo, trademark, extra limbs, fused fingers, malformed hands, asymmetric eyes, duplicated objects, cropped subject, low resolution, jpeg artifacts, blurry",
+    "ui_floor": [
+      "body 15px · caption/label 12.5px",
+      "touch target 44×44px",
+      "overlap 0 · contrast AA 4.5:1",
+      "safe margin ratio 0.035 · HUD area ratio 0.0231"
+    ]
+  },
+  "evolution": {
+    "promotion": {
+      "requires_human_choice": true,
+      "min_score": 85,
+      "rule": "사용자가 직접 고른 기준작(human)은 즉시 best/로 승격한다. 점수 승격(score)은 같은 매체 루브릭 85점 이상이면서 직전 best 점수보다 높을 때만, 그리고 사용자 승인 뒤에 한다."
+    },
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "date": "2026-12-31",
+        "note": "매체별 팩 3호 — game-studio-infra의 zelda-botw 스타일 팩(tokens.json·shader-tokens·prompts·qa-thresholds) 수치를 그대로 옮기고, lanebound-3d hex 색 하드코딩(138개·토큰 참조 0회) 실패를 안티패턴으로 추가해 candidate로 등록. preview는 840×1680 예시 렌더.",
+        "by": "유자"
+      }
+    ]
+  }
+}

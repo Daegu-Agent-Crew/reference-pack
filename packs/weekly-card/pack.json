@@ -1,0 +1,332 @@
+{
+  "schema_version": "1.0",
+  "id": "weekly-card",
+  "version": "1.0.0",
+  "kind": "media",
+  "sha256": "e8c8a8e4905cb1200fe0cf77b0344dcb5d93053dfe5ae2c8737e4d2a73e452ef",
+  "name": "위클리 카드 나이트",
+  "summary": "주간 활동 카드용 나이트 팩: 바닥 #0D1730·블록 #173650/#30334D/#1C2C48에 teal #61DDC9·amber #FFD378·lavender #BDAFFF 포인트, Pretendard ExtraBold 제목. 헤더·번호 블록 3개·근거 문장·발행일의 1장 요약 레이아웃과 자가복제 방지 안티패턴을 담는다.",
+  "status": "candidate",
+  "created_at": "2026-12-31T07:00:00+09:00",
+  "updated_at": "2026-12-31T07:00:00+09:00",
+  "based_on": null,
+  "floor": {
+    "min_font_px": {
+      "body": 15,
+      "caption": 12.5,
+      "label": 12.5
+    },
+    "min_contrast": {
+      "normal_text": 4.5,
+      "large_text": 3.0,
+      "ui_component": 3.0
+    },
+    "max_overlap_count": 0,
+    "broken_links_allowed": 0,
+    "min_touch_target_px": 44,
+    "no_horizontal_overflow": true
+  },
+  "tokens": {
+    "color": {
+      "bg": "#0D1730",
+      "surface": "#173650",
+      "text": "#FFFFFF",
+      "text_muted": "#B5C7E2",
+      "accent": "#61DDC9",
+      "accent_text": "#0D1730",
+      "border": "#2A4166",
+      "extra": {
+        "fill": "#1C2C48",
+        "status-pass": "#61DDC9",
+        "status-pass-bg": "#173650",
+        "status-info": "#FFD378",
+        "status-info-bg": "#30334D",
+        "status-warn": "#FFB199",
+        "status-warn-bg": "#3D2230",
+        "lavender": "#BDAFFF"
+      }
+    },
+    "typography": {
+      "fonts": {
+        "sans": "'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif",
+        "serif": "'Hahmlet', 'Pretendard', Georgia, serif",
+        "mono": "ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace"
+      },
+      "scale": {
+        "display": {
+          "font": "sans",
+          "size_px": 40,
+          "weight": 800,
+          "line_height": 1.22,
+          "letter_spacing_em": -0.02
+        },
+        "headline": {
+          "font": "sans",
+          "size_px": 26,
+          "weight": 800,
+          "line_height": 1.3,
+          "letter_spacing_em": -0.02
+        },
+        "title": {
+          "font": "sans",
+          "size_px": 20,
+          "weight": 700,
+          "line_height": 1.35,
+          "letter_spacing_em": -0.015
+        },
+        "deck": {
+          "font": "sans",
+          "size_px": 16,
+          "weight": 500,
+          "line_height": 1.55,
+          "letter_spacing_em": -0.01
+        },
+        "body": {
+          "font": "sans",
+          "size_px": 15,
+          "weight": 400,
+          "line_height": 1.6,
+          "letter_spacing_em": -0.005
+        },
+        "caption": {
+          "font": "sans",
+          "size_px": 13,
+          "weight": 400,
+          "line_height": 1.45,
+          "letter_spacing_em": 0
+        },
+        "label": {
+          "font": "sans",
+          "size_px": 12.5,
+          "weight": 700,
+          "line_height": 1.3,
+          "letter_spacing_em": 0.02
+        }
+      }
+    },
+    "spacing": {
+      "xs": 4,
+      "sm": 8,
+      "md": 14,
+      "lg": 20,
+      "xl": 28,
+      "page_gutter": 20
+    },
+    "radius": {
+      "sm": 16,
+      "md": 26,
+      "lg": 32,
+      "full": 999
+    },
+    "shadow": {
+      "card": "none",
+      "accent": "none"
+    }
+  },
+  "checksums": {
+    "preview.png": "173c77f38c71f9606821f45f1600b8d7b6599d18e3cb28607fe4fd452942c058",
+    "tokens.css": "431c34aa4ec4a3960e42f6220f69e8379c1325de915e36042feb8fed4425785d",
+    "SHA256SUMS": "cec1b4e0ffedd89d36f913729e08461d91da853c9803d5624d44e7b046be461b"
+  },
+  "font_sources": [
+    {
+      "family": "Pretendard",
+      "version": "1.3.9",
+      "license": "SIL OFL 1.1",
+      "license_url": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+      "source_url": "https://github.com/orioncactus/pretendard",
+      "cdn_url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/",
+      "note": "정적 woff2 5굵기(400/500/600/700/800)를 @font-face로 직접 로드한다. 바이너리는 이 저장소에 넣지 않는다.",
+      "files": [
+        {
+          "weight": "400",
+          "style": "normal",
+          "format": "woff2",
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Regular.woff2",
+          "sha256": "fad853f7f47c6c8b103171e7193fa095708cdcd70850a71d93aa5379e8a61d63",
+          "bytes": 765892
+        },
+        {
+          "weight": "500",
+          "style": "normal",
+          "format": "woff2",
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Medium.woff2",
+          "sha256": "d03481330eeba0659ab5b87f25ceb504a35de377dd90a0d0aba2982eb2d05e2c",
+          "bytes": 778432
+        },
+        {
+          "weight": "600",
+          "style": "normal",
+          "format": "woff2",
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-SemiBold.woff2",
+          "sha256": "c863f76a7de5c1ddc1ed8b2fa794964530774592c4f31407a84e2a2ae93f17f0",
+          "bytes": 785856
+        },
+        {
+          "weight": "700",
+          "style": "normal",
+          "format": "woff2",
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Bold.woff2",
+          "sha256": "4609c3356e536fafe38f4add0daeceb3d8595d3057bce13c428c33ddbd43d362",
+          "bytes": 791156
+        },
+        {
+          "weight": "800",
+          "style": "normal",
+          "format": "woff2",
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-ExtraBold.woff2",
+          "sha256": "dd7c1e156f508eb962acc7a33a7a1896d1e0b71e11156fad96e731689ceb6dc3",
+          "bytes": 793540
+        }
+      ]
+    },
+    {
+      "family": "Hahmlet",
+      "version": "Google Fonts v21 (variable 400–900)",
+      "license": "SIL OFL 1.1",
+      "license_url": "https://github.com/google/fonts/blob/main/ofl/hahmlet/OFL.txt",
+      "source_url": "https://github.com/google/fonts/tree/main/ofl/hahmlet",
+      "cdn_url": "https://fonts.googleapis.com/css2?family=Hahmlet:wght@400..900&display=swap",
+      "note": "HTML <head>에 Google Fonts CSS2 링크로 로드한다. 아래 파일 URL은 같은 가변 TTF의 jsDelivr GitHub CDN 사본(오프라인·번들용).",
+      "files": [
+        {
+          "weight": "400 900",
+          "style": "normal",
+          "format": "ttf",
+          "url": "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/hahmlet/Hahmlet%5Bwght%5D.ttf",
+          "sha256": "892bffe530255770a7435226154a02f519055ff6bedf64254f37f21d15a59279",
+          "bytes": 3559144
+        }
+      ]
+    }
+  ],
+  "media_rules": {
+    "web": {
+      "applies": true,
+      "summary": "카드 목록 페이지(index)만 같은 나이트 팔레트의 웹으로 덮는다: 바닥 #0D1730, 카드 라운드 26px, 알약 태그·링크는 info #FFD378.",
+      "rules": [
+        "min_font_px.caption>=12.5 — 목록 안내문·태그 12.5px 이상",
+        "바닥 #0D1730 · 카드 이미지 라운드 26px · 링크·강조는 info #FFD378",
+        "태그는 알약(radius.full)과 info 배경·글자 쌍만 쓴다",
+        "터치 타깃 44px 이상 — 카드 링크·태그"
+      ],
+      "avoid": [
+        "웹앱 대시보드로 이 팔레트를 확장",
+        "라이트 카드 페이지와 섞기"
+      ]
+    },
+    "card": {
+      "applies": true,
+      "summary": "주간 활동 카드 1장(1080×1350) — 헤더·번호 블록 3개·확인한 근거·발행일을 담는 1장 요약 레이아웃.",
+      "rules": [
+        "min_font_px.caption>=12.5 — 1080×1350 원본도 390px 폭 환산으로 캡션 35px 이상",
+        "1장 요약: eyebrow → 제목·기간 → 번호 붙은 블록 01·02·03 → 확인한 근거 → 발행일",
+        "블록은 3개 — 01 사실(콘텐츠) · 02 수익(지표) · 03 확인한 근거",
+        "각 블록은 라벨 + 사실 한 줄 제목 + 근거·한계 한 줄, 블록 라운드 26px",
+        "근거 문장에 원격 main 커밋·병합 PR·공개 링크·확인 시각·SHA-256을 적는다",
+        "확인하지 못한 항목은 '미확인'으로 쓰고 0으로 간주하지 않는다",
+        "직전 카드의 레이아웃·문구를 복사하지 않고 새 사실에 맞춰 블록을 다시 짠다",
+        "상태색은 pass teal #61DDC9 · info amber #FFD378 · warn coral #FFB199만 쓴다"
+      ],
+      "avoid": [
+        "직전 카드 SVG 레이아웃 그대로 복사(자가복제)",
+        "근거 없는 수치를 0으로 쓰기",
+        "'성과 근거 확인 불가' 한 줄로 뭉뚱그리기",
+        "한 카드에 블록 4개 이상"
+      ]
+    },
+    "comic": {
+      "applies": false,
+      "summary": "그림책·만화 컷에는 쓰지 않는다(그림책 전용 팩으로 대체).",
+      "rules": []
+    },
+    "column": {
+      "applies": false,
+      "summary": "칼럼·문서에는 column-sharp, 기본 무드가 필요하면 warm-paper-editorial을 쓴다.",
+      "rules": []
+    },
+    "game": {
+      "applies": false,
+      "summary": "게임 HUD·타이틀에는 game-botw 팩을 쓴다.",
+      "rules": []
+    }
+  },
+  "good_examples": [],
+  "anti_patterns": [
+    {
+      "id": "self-clone-layout",
+      "rule": "직전 카드의 SVG 레이아웃(블록 좌표·크기·문구 틀)을 그대로 복사해 숫자만 바꾸지 않는다. 카드마다 새 사실에 맞춰 블록을 다시 짠다.",
+      "severity": "blocker",
+      "example_path": "anti/self-clone-20261230.md",
+      "why": "12-27·12-28·12-30 카드 SVG의 블록 rect가 (64,285,952,255)·(64,570,952,300)·(64,900,952,275)로 같다. 12-30 근거 노트: 'templates/card-layout.md 없음: 직전 카드 SVG 레이아웃 재사용.'",
+      "source": "agent-weekly-card cards/weekly-card-20261227·28·30.svg, cards/weekly-card-20261230.sources.md"
+    },
+    {
+      "id": "unknown-as-zero",
+      "rule": "근거를 확인하지 못한 지표는 '미확인'으로 쓰고 0이나 '성과 근거 확인 불가' 한 줄로 뭉뚱그리지 않는다.",
+      "severity": "blocker",
+      "example_path": "anti/unverified-as-zero-20261221-30.md",
+      "why": "12-21·23·27 카드 제목이 '성과 근거 확인 불가' 한 줄이었다. 12-30 카드는 항목별로 나눠 '미확인'이라 적고 근거 노트에 '0으로 간주하지 않음'이라고 썼다.",
+      "source": "agent-weekly-card cards/weekly-card-20261221·23·27·30.svg, cards/weekly-card-20261230.sources.md"
+    },
+    {
+      "id": "evidence-without-anchor",
+      "rule": "근거 문장에는 원격 main 커밋·병합 PR·공개 파일 링크·확인 시각·SHA-256 중 최소 2개를 붙인다.",
+      "severity": "blocker",
+      "why": "12-30 카드는 커밋 63c58952·PR #72/#76·확인 시각 10:01:19 KST·PNG SHA-256을 근거 노트에 남겼고, 그 전 카드는 출처 없는 '근거 확인 불가'에 머물렀다.",
+      "source": "agent-weekly-card cards/weekly-card-20261230.sources.md"
+    },
+    {
+      "id": "tiny-caption-at-phone-scale",
+      "rule": "카드 원본(1080×1350)의 캡션·라벨은 35px 이상 — 390px 폭으로 줄여도 12.5px 바닥선 위로 남는다.",
+      "severity": "warn",
+      "why": "12-30 카드 SVG의 발행일 20px·푸터 23px·블록 라벨 32px는 390px 폭 표시에서 7.2~11.6px가 되어 캡션·라벨 바닥선 12.5px 아래로 내려간다.",
+      "source": "agent-weekly-card cards/weekly-card-20261230.svg (font-size 20·23·32)"
+    }
+  ],
+  "prompt_slots": {
+    "image_style": "deep navy editorial activity card (1080×1350), ground #0D1730, rounded blocks #173650 · #30334D · #1C2C48, point colors teal #61DDC9 · amber #FFD378 · lavender #BDAFFF, white #FFFFFF headline, Pretendard ExtraBold, flat vector, no photos, 64px margins, one summary card",
+    "layout": [
+      "헤더: eyebrow 'DAEGU AGENT CREW / ACTIVITY CARD' · 제목 '주간 활동 카드' · 기간 '12.29—12.30' · 한 줄 부제",
+      "본문: 번호 붙은 블록 3개 — 01 사실(콘텐츠) · 02 수익(지표) · 03 확인한 근거",
+      "각 블록: 라벨(32px+) + 사실 한 줄 제목(40px+) + 근거·한계 한 줄(26px+)",
+      "하단: '대구루가 정리했습니다' + '발행 YYYY-MM-DD'",
+      "좌우 여백 64px, 블록 라운드 26px, 블록 사이 30px 호흡"
+    ],
+    "headline_tone": "짧은 사실 문장. '삼체 만화 2편 발행'처럼 숫자와 행위를 먼저 쓴다. 과장·감탄·이모지 금지.",
+    "caption_tone": "날짜·출처·미확인 한계를 quiet #B5C7E2로 한 줄. 확인 못 한 것은 '미확인'이라고 그대로 쓴다.",
+    "do": [
+      "헤더에 기간(직전 발행일 이후~기준 시각)을 적는다",
+      "블록 3개 고정 — 01 사실 · 02 수익 · 03 확인한 근거",
+      "근거 문장에 원격 main 커밋·병합 PR·공개 링크·확인 시각을 적는다",
+      "미확인은 0이 아니라 '미확인'으로 적는다"
+    ],
+    "avoid": [
+      "직전 카드 SVG 레이아웃 복사",
+      "'성과 근거 확인 불가' 한 줄 처리",
+      "확인 없는 숫자",
+      "채도 높은 원색 배지"
+    ],
+    "evidence_line": "원격 main <커밋 8자> · 병합 PR #<번호> · <파일> 링크 · 확인 <시각> KST · SHA-256 <앞 8자>",
+    "card_spec": [
+      "캔버스 1080×1350 (4:5)",
+      "좌우 여백 64px · 블록 라운드 26px",
+      "390px 폭 환산 캡션 12.5px 이상 — 원본 35px 이상"
+    ]
+  },
+  "evolution": {
+    "promotion": {
+      "requires_human_choice": true,
+      "min_score": 85,
+      "rule": "사용자가 직접 고른 기준작(human)은 즉시 best/로 승격한다. 점수 승격(score)은 같은 매체 루브릭 85점 이상이면서 직전 best 점수보다 높을 때만, 그리고 사용자 승인 뒤에 한다."
+    },
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "date": "2026-12-31",
+        "note": "매체별 팩 1호 — agent-weekly-card 실제 카드(2026-12-30)의 팔레트·1장 요약 레이아웃(3블록·근거 문장·발행일)과 실패 사례(레이아웃 자가복제·미확인 뭉갬)를 안티패턴으로 옮겨 candidate로 추가. preview는 840×1680 예시 렌더.",
+        "by": "유자"
+      }
+    ]
+  }
+}
